@@ -1,0 +1,19 @@
+# Ignorar archivos comprimidos y basura de Windows
+*.rar
+*.zip
+Thumbs.db
+desktop.ini
+
+# Ignorar fotos pesadas sin optimizar y archivos de edición
+*.psd
+*.psb
+*.cr2
+*.cr3
+*.nef
+*.arw
+*.dng
+*.tif
+*.tiff
+
+# Ignorar futuras carpetas masivas de clientes
+clientes/

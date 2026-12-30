@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Área de Clientes | Nahum Photography</title>
+    <meta name="description" content="Acceso privado para clientes de Nahum Photography. Selección de fotografías para edición y descarga de galerías finales.">
+    <meta name="robots" content="noindex, nofollow">
+
+    <!-- Google Fonts: Goudy Bookletter 1911, Didact Gothic y Sacramento -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Didact+Gothic&family=Goudy+Bookletter+1911&family=Sacramento&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Identidad visual exacta de Nahum Photography -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Goudy Bookletter 1911"', 'Georgia', 'serif'],
+                        sans: ['"Didact Gothic"', 'system-ui', 'sans-serif'],
+                        script: ['"Sacramento"', 'cursive'],
+                    },
+                    colors: {
+                        nahum: {
+                            white: '#FFFFFF',
+                            black: '#000000',
+                            mint: '#CBF5E1',
+                            plum: '#6C396E',
+                            crimson: '#610C13',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FFFFFF;
+            color: #000000;
+            font-family: 'Didact Gothic', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Zoom sutil en tarjetas de fotografía */
+        .proof-img {
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            -webkit-user-drag: none;
+            user-select: none;
+        }
+        .proof-card:hover .proof-img {
+            transform: scale(1.025);
+        }
+
+        /* Marca de agua editorial equilibrada: visible para proteger, pero permite evaluar luz y detalles */
+        .watermark-overlay {
+            pointer-events: none;
+            user-select: none;
+            overflow: hidden;
+        }
+        .watermark-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3.2rem 2.2rem;
+            width: 145%;
+            height: 145%;
+            transform: rotate(-24deg);
+            align-content: center;
+            justify-items: center;
+        }
+        .watermark-text {
+            color: rgba(255, 255, 255, 0.26);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.38);
+            letter-spacing: 0.22em;
+            white-space: nowrap;
+        }
+        .watermark-center-stamp {
+            color: rgba(255, 255, 255, 0.34);
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.42);
+            letter-spacing: 0.28em;
+        }
+
+        /* Escudo visual temporal si se presiona PrintScreen en modo selección */
+        .screenshot-shield {
+            filter: blur(24px) brightness(0.65);
+            transition: filter 0.12s ease;
+        }
+
+        /* Bloqueo de impresión o "Guardar como PDF" desde el navegador */
+        @media print {
+            body {
+                display: none !important;
+            }
+        }
+
+        /* Scrollbar minimalista */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFFFFF;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4D4D4;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6C396E;
+        }
+    </style>
+</head>
+<body class="bg-white text-black antialiased selection:bg-nahum-mint selection:text-black min-h-screen flex flex-col">
+
+    <!-- ==================== BARRA SUPERIOR MINIMALISTA ==================== -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-neutral-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="flex items-center justify-between h-20 gap-4">
+                <!-- Logo con regreso al sitio principal -->
+                <a href="index.html" class="group flex items-center focus:outline-none">
+                    <img src="logo.png"
+                         alt="Nahum Photography"
+                         onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                         class="h-10 sm:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]">
+                    <span class="hidden flex-col items-start leading-none">
+                        <span class="font-serif text-3xl tracking-tight text-black">Nahúm</span>
+                        <span class="text-[9px] uppercase tracking-[0.38em] text-neutral-600 mt-0.5">Photography</span>
+                    </span>
+                </a>
+
+                <!-- Estado de sesión o enlace de regreso -->
+                <div class="flex items-center gap-3 sm:gap-5">
+                    <span id="headerGalleryBadge" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neutral-100 text-[11px] uppercase tracking-[0.18em] text-neutral-700">
+                        <span class="w-1.5 h-1.5 rounded-full bg-nahum-plum"></span>
+                        <span id="headerGalleryName"></span>
+                    </span>
+
+                    <button id="logoutBtn" type="button" class="hidden px-4 py-2 rounded-full border border-neutral-300 text-[11px] uppercase tracking-[0.18em] text-neutral-700 hover:border-black hover:text-black transition-colors">
+                        Salir
+                    </button>
+
+                    <a href="index.html" class="px-4 sm:px-5 py-2 rounded-full border border-black text-[11px] uppercase tracking-[0.18em] text-black hover:bg-black hover:text-white transition-all duration-300">
+                        Volver al Sitio
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== VISTA 1: ACCESO PRIVADO DEL CLIENTE ==================== -->
+    <main id="loginView" class="flex-1 flex items-center justify-center px-4 py-16 sm:py-24 bg-neutral-50/60">
+        <div class="w-full max-w-md">
+            <div class="bg-white rounded-3xl border border-neutral-200/90 shadow-sm p-8 sm:p-10">
+                <div class="text-center mb-8">
+                    <p class="font-script text-3xl text-nahum-plum mb-1">Acceso Privado</p>
+                    <h1 class="font-serif text-4xl text-black tracking-tight mb-3">Área de Clientes</h1>
+                    <p class="text-sm text-neutral-600 leading-relaxed">
+                        Ingresa el código y PIN de tu galería para elegir las fotografías que serán editadas o descargar tu entrega final.
+                    </p>
+                </div>
+
+                <form id="loginForm" class="space-y-5">
+                    <div>
+                        <label for="inputGalleryCode" class="block text-xs uppercase tracking-[0.18em] text-neutral-600 mb-2">
+                            Código de Galería *
+                        </label>
+                        <input type="text" id="inputGalleryCode" required autocomplete="off"
+                               placeholder="Ej. SESION-DEMO"
+                               class="w-full px-4 py-3.5 rounded-xl border border-neutral-300 text-sm uppercase tracking-wider focus:outline-none focus:border-black transition-colors">
+                    </div>
+
+                    <div>
+                        <label for="inputGalleryPin" class="block text-xs uppercase tracking-[0.18em] text-neutral-600 mb-2">
+                            PIN de Acceso *
+                        </label>
+                        <input type="password" id="inputGalleryPin" required inputmode="numeric" autocomplete="off"
+                               placeholder="4 dígitos"
+                               class="w-full px-4 py-3.5 rounded-xl border border-neutral-300 text-sm tracking-[0.3em] focus:outline-none focus:border-black transition-colors">
+                    </div>
+
+                    <!-- Mensaje de error elegante -->
+                    <div id="loginError" class="hidden text-xs px-4 py-3 rounded-xl bg-nahum-crimson/10 border border-nahum-crimson/25 text-nahum-crimson">
+                        El código o PIN no coinciden. Verifica tus datos o solicítalos por WhatsApp.
+                    </div>
+
+                    <button type="submit" class="w-full py-4 px-6 bg-black text-white text-xs uppercase tracking-[0.22em] rounded-full hover:bg-nahum-plum transition-colors duration-300">
+                        Ingresar a mi Galería
+                    </button>
+                </form>
+
+                <!-- Botones de demostración rápida (puedes ocultarlos cuando subas clientes reales) -->
+                <div class="mt-8 pt-6 border-t border-neutral-200/80">
+                    <p class="text-[10px] uppercase tracking-[0.22em] text-neutral-400 text-center mb-3">
+                        Vista de demostración
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <button type="button" data-demo-code="MINI-DEMO" data-demo-pin="1234"
+                                class="demo-btn px-3 py-2.5 rounded-xl bg-neutral-100 hover:bg-nahum-mint/70 text-[11px] uppercase tracking-[0.12em] text-neutral-800 transition-colors">
+                            Mini Sesión (6)
+                        </button>
+                        <button type="button" data-demo-code="SESION-DEMO" data-demo-pin="1234"
+                                class="demo-btn px-3 py-2.5 rounded-xl bg-neutral-100 hover:bg-nahum-mint/70 text-[11px] uppercase tracking-[0.12em] text-neutral-800 transition-colors">
+                            Completa (15)
+                        </button>
+                        <button type="button" data-demo-code="EVENTO-DEMO" data-demo-pin="1234"
+                                class="demo-btn px-3 py-2.5 rounded-xl bg-neutral-100 hover:bg-nahum-mint/70 text-[11px] uppercase tracking-[0.12em] text-neutral-800 transition-colors">
+                            Evento (Entrega)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Ayuda directa -->
+                <div class="mt-6 text-center">
+                    <a href="https://wa.me/527717208622?text=Hola%20Nahum%20Photography%2C%20necesito%20ayuda%20con%20el%20acceso%20a%20mi%20galer%C3%ADa."
+                       target="_blank" rel="noopener noreferrer"
+                       class="text-xs text-neutral-500 hover:text-nahum-plum underline underline-offset-4 transition-colors">
+                        ¿No recuerdas tu código o PIN? Escríbenos por WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ==================== VISTA 2: GALERÍA PRIVADA DEL CLIENTE ==================== -->
+    <section id="galleryView" class="hidden flex-1 pb-24">
+        <!-- Encabezado de la sesión del cliente -->
+        <div class="bg-neutral-50 border-b border-neutral-200/80 py-10 sm:py-14 px-4 sm:px-6 lg:px-10">
+            <div class="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2.5 mb-2">
+                        <span id="galleryModePill" class="px-3 py-1 rounded-full text-[10px] uppercase tracking-[0.2em]"></span>
+                        <span id="galleryDateText" class="text-xs uppercase tracking-[0.18em] text-neutral-500"></span>
+                    </div>
+                    <h1 id="galleryTitle" class="font-serif text-4xl sm:text-5xl text-black tracking-tight"></h1>
+                    <p id="galleryInstructions" class="text-sm sm:text-base text-neutral-600 mt-2 max-w-2xl leading-relaxed"></p>
+                </div>
+
+                <!-- Resumen del paquete (solo visible en modo selección / Panorama 1) -->
+                <div id="packageSummaryCard" class="hidden bg-white rounded-2xl border border-neutral-200 px-6 py-4 shadow-sm shrink-0">
+                    <div class="flex items-center gap-6">
+                        <div>
+                            <p id="pkgTypeLabel" class="text-[10px] uppercase tracking-[0.2em] text-neutral-500">Tu paquete incluye</p>
+                            <p class="font-serif text-2xl text-black mt-0.5"><span id="pkgIncludedNum">0</span> fotos editadas</p>
+                        </div>
+                        <div class="h-9 w-px bg-neutral-200"></div>
+                        <div>
+                            <p class="text-[10px] uppercase tracking-[0.2em] text-neutral-500">Foto adicional</p>
+                            <p class="font-serif text-2xl text-nahum-plum mt-0.5">$<span id="pkgExtraPrice">0</span> <span class="text-xs font-sans text-neutral-500">MXN</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Barra Sticky de Controles y Contador -->
+        <div class="sticky top-20 z-30 bg-white/95 backdrop-blur-md border-b border-neutral-200/80 shadow-[0_6px_20px_-14px_rgba(0,0,0,0.12)]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                <!-- Filtros de vista -->
+                <div id="selectionFilters" class="flex items-center gap-2">
+                    <button type="button" data-view-filter="all"
+                            class="view-filter-btn px-4 py-1.5 rounded-full text-xs uppercase tracking-[0.16em] bg-black text-white transition-colors">
+                        Todas (<span id="countAllPhotos">0</span>)
+                    </button>
+                    <button type="button" data-view-filter="selected"
+                            class="view-filter-btn px-4 py-1.5 rounded-full text-xs uppercase tracking-[0.16em] bg-neutral-100 text-neutral-700 hover:bg-nahum-mint hover:text-black transition-colors">
+                        Seleccionadas (<span id="countSelectedBadge">0</span>)
+                    </button>
+                </div>
+
+                <!-- Mensaje informativo para modo entrega final -->
+                <div id="deliveryBannerText" class="hidden text-xs uppercase tracking-[0.16em] text-neutral-600">
+                    Galería final lista · Haz clic en descargar en cualquier fotografía sin perder tu lugar
+                </div>
+
+                <!-- Contador y botón principal de envío (modo selección) -->
+                <div id="selectionActionBar" class="flex flex-wrap items-center gap-3 sm:gap-4 ml-auto">
+                    <div class="text-right">
+                        <p id="counterMainText" class="text-xs sm:text-sm font-medium text-black"></p>
+                        <p id="counterExtraText" class="text-[11px] text-nahum-plum hidden"></p>
+                    </div>
+                    <button id="openSubmitModalBtn" type="button"
+                            class="px-5 sm:px-6 py-2.5 rounded-full bg-black text-white text-xs uppercase tracking-[0.2em] hover:bg-nahum-plum transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+                        Enviar Selección
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cuadrícula Masonry de Fotografías -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-10">
+            <!-- Estado vacío cuando se filtra "Seleccionadas" sin fotos marcadas -->
+            <div id="emptySelectedState" class="hidden text-center py-20 px-4">
+                <p class="font-serif text-3xl text-black mb-2">Aún no has seleccionado fotografías</p>
+                <p class="text-sm text-neutral-500 mb-6">Toca el corazón en las fotos que deseas que editemos con retoque fino.</p>
+                <button id="resetFilterToAllBtn" type="button" class="px-6 py-3 rounded-full border border-black text-xs uppercase tracking-[0.2em] hover:bg-black hover:text-white transition-colors">
+                    Ver todas las fotografías
+                </button>
+            </div>
+
+            <div id="clientPhotoGrid" class="columns-1 sm:columns-2 lg:columns-3 gap-5 space-y-5">
+                <!-- Tarjetas generadas dinámicamente -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== VISOR AMPLIADO (CON NOTA DE RETOQUE O DESCARGA) ==================== -->
+    <div id="proofLightbox" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-sm flex-col justify-between p-4 sm:p-6">
+        <!-- Barra superior del visor -->
+        <div class="flex items-center justify-between text-white max-w-6xl w-full mx-auto">
+            <div class="flex items-center gap-3">
+                <span id="lbCounter" class="text-xs uppercase tracking-[0.22em] text-white/75"></span>
+                <span class="text-white/30">·</span>
+                <span id="lbFilename" class="text-xs uppercase tracking-[0.18em] text-nahum-mint"></span>
+            </div>
+            <button id="lbCloseBtn" type="button" aria-label="Cerrar visor" class="p-2.5 rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Imagen central + flechas -->
+        <div class="relative flex-1 flex items-center justify-center my-4 max-w-6xl w-full mx-auto min-h-0">
+            <button id="lbPrevBtn" type="button" aria-label="Foto anterior" class="absolute left-0 sm:left-4 z-20 p-3 rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 19l-7-7 7-7"/>
+                </svg>
+            </button>
+
+            <div id="lbImageWrapper" class="relative max-h-[65vh] max-w-[85vw] flex items-center justify-center overflow-hidden rounded-lg">
+                <img id="lbImage" src="" alt="" draggable="false" class="max-h-[65vh] max-w-full object-contain rounded-lg shadow-2xl select-none">
+                <!-- Marca de agua reforzada en visor (oculta en modo entrega) -->
+                <div id="lbWatermark" class="watermark-overlay hidden absolute inset-0 flex items-center justify-center"></div>
+            </div>
+
+            <button id="lbNextBtn" type="button" aria-label="Foto siguiente" class="absolute right-0 sm:right-4 z-20 p-3 rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Controles inferiores del visor -->
+        <div class="max-w-3xl w-full mx-auto bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5 text-white">
+            <!-- Controles modo selección (Panorama 1) -->
+            <div id="lbSelectionControls" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <button id="lbToggleSelectBtn" type="button"
+                        class="shrink-0 px-5 py-3 rounded-full text-xs uppercase tracking-[0.18em] transition-all flex items-center justify-center gap-2">
+                    <svg id="lbHeartIcon" class="w-4 h-4" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                    </svg>
+                    <span id="lbSelectBtnText">Seleccionar</span>
+                </button>
+
+                <div class="flex-1 flex items-center gap-2">
+                    <input type="text" id="lbNoteInput"
+                           placeholder="Nota opcional de retoque (ej. suavizar piel, versión blanco y negro...)"
+                           class="w-full px-4 py-2.5 rounded-full bg-white/10 border border-white/20 text-xs sm:text-sm text-white placeholder-white/50 focus:outline-none focus:border-nahum-mint">
+                    <button id="lbSaveNoteBtn" type="button"
+                            class="shrink-0 px-4 py-2.5 rounded-full bg-white text-black text-[11px] uppercase tracking-[0.16em] hover:bg-nahum-mint transition-colors">
+                        Guardar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Controles modo entrega final -->
+            <div id="lbDeliveryControls" class="hidden flex items-center justify-between gap-4">
+                <span class="text-xs text-white/80">Fotografía final autorizada para descarga</span>
+                <button id="lbDownloadBtn" type="button"
+                        class="px-6 py-2.5 rounded-full bg-white text-black text-xs uppercase tracking-[0.2em] hover:bg-nahum-mint transition-colors inline-flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                    </svg>
+                    <span>Descargar</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL DE CONFIRMACIÓN Y ENVÍO (PANORAMA 1) ==================== -->
+    <div id="submitModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl border border-neutral-200 overflow-hidden">
+            <!-- Encabezado -->
+            <div class="px-7 pt-7 pb-5 border-b border-neutral-100 flex items-start justify-between gap-4">
+                <div>
+                    <p class="font-script text-2xl text-nahum-plum">Resumen de tu selección</p>
+                    <h2 class="font-serif text-3xl text-black">Confirmar para Edición</h2>
+                </div>
+                <button id="closeSubmitModalBtn" type="button" aria-label="Cerrar" class="p-2 text-neutral-400 hover:text-black transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Contenido desplazable -->
+            <div class="px-7 py-5 overflow-y-auto space-y-5 flex-1">
+                <!-- Resumen de conteo y posibles fotos extra -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="p-4 rounded-2xl bg-neutral-50 border border-neutral-200/70">
+                        <p class="text-[10px] uppercase tracking-[0.2em] text-neutral-500">Seleccionadas</p>
+                        <p id="modalSelectedCount" class="font-serif text-3xl text-black mt-1">0</p>
+                        <p id="modalPackageInfo" class="text-xs text-neutral-500 mt-0.5"></p>
+                    </div>
+                    <div id="modalExtraBox" class="p-4 rounded-2xl bg-neutral-50 border border-neutral-200/70">
+                        <p class="text-[10px] uppercase tracking-[0.2em] text-neutral-500">Fotos adicionales</p>
+                        <p id="modalExtraCount" class="font-serif text-3xl text-black mt-1">0</p>
+                        <p id="modalExtraTotal" class="text-xs text-neutral-500 mt-0.5">Sin costo adicional</p>
+                    </div>
+                </div>
+
+                <!-- Lista limpia de fotos elegidas -->
+                <div>
+                    <p class="text-xs uppercase tracking-[0.18em] text-neutral-500 mb-2.5">Fotografías elegidas para retoque</p>
+                    <ul id="modalPhotoList" class="space-y-2 max-h-48 overflow-y-auto pr-1 text-sm">
+                        <!-- Lista generada dinámicamente -->
+                    </ul>
+                </div>
+
+                <!-- Comentario general opcional -->
+                <div>
+                    <label for="generalClientComment" class="block text-xs uppercase tracking-[0.18em] text-neutral-500 mb-2">
+                        Comentario general (opcional)
+                    </label>
+                    <textarea id="generalClientComment" rows="2"
+                              placeholder="¿Algún detalle general que debamos tomar en cuenta al editar tu sesión?"
+                              class="w-full px-4 py-3 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:border-black resize-none"></textarea>
+                </div>
+            </div>
+
+            <!-- Botón de envío final por WhatsApp -->
+            <div class="px-7 py-5 bg-neutral-50 border-t border-neutral-200/70 space-y-2.5">
+                <button id="sendWhatsAppSelectionBtn" type="button"
+                        class="w-full py-4 px-6 bg-black text-white text-xs uppercase tracking-[0.22em] rounded-full hover:bg-nahum-plum transition-colors duration-300 flex items-center justify-center gap-2.5">
+                    <span>Enviar Selección por WhatsApp</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                    </svg>
+                </button>
+                <p class="text-[11px] text-center text-neutral-500">
+                    Tu selección se abrirá lista en WhatsApp para iniciar el retoque editorial (y confirmar pago de extras si elegiste adicionales).
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== AVISO FLOTANTE DISCRETO (TOAST) ==================== -->
+    <div id="toastMessage" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-full bg-black text-white text-xs uppercase tracking-[0.16em] shadow-xl text-center"></div>
+
+    <!-- ==================== FOOTER MINIMALISTA ==================== -->
+    <footer class="bg-black text-white py-8 px-4 sm:px-6 lg:px-10 mt-auto">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-400">
+            <p>&copy; <span id="footerYear"></span> Nahum Photography · Área Privada de Clientes</p>
+            <a href="https://wa.me/527717208622" target="_blank" rel="noopener noreferrer" class="text-white hover:text-nahum-mint transition-colors">
+                Atención WhatsApp: 771 720 8622
+            </a>
+        </div>
+    </footer>
+
+    <!-- ==================== LÓGICA DEL ÁREA DE CLIENTES (PANORAMA 1) ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // =========================================================================
+            // CONFIGURACIÓN DE GALERÍAS DE CLIENTES (Edita aquí para cada sesión/evento)
+            // =========================================================================
+            // FLUJO OFICIAL NAHUM PHOTOGRAPHY (PANORAMA 1):
+            // 1) MINI SESIÓN (6 fotos incluidas) -> mode: 'seleccion', included: 6
+            // 2) SESIÓN COMPLETA (15 fotos incluidas) -> mode: 'seleccion', included: 15
+            //    - Exporta tus muestras con ajuste base en Lightroom (1200 px) en una
+            //      subcarpeta, ej. 'clientes/beauty-sofia/' (foto-01.webp, foto-02.webp...).
+            //    - El cliente elige sus fotos incluidas (o adicionales) y te llega por WhatsApp.
+            //
+            // 3) EVENTOS (Bodas, XV Años, etc.) -> mode: 'entrega'
+            //    - Sin límite fijo de fotos: entregas toda tu selección curada lista para descargar.
+            // =========================================================================
+            const WHATSAPP_NUMBER = '527717208622';
+
+            const CLIENT_GALLERIES = {
+                'MINI-DEMO': {
+                    pin: '1234',
+                    clientName: 'Mini Sesión Editorial · Demo',
+                    packageType: 'Mini Sesión',
+                    date: 'Selección para Edición · 6 fotos incluidas',
+                    mode: 'seleccion',
+                    included: 6,
+                    extraPrice: 120,   // Ajusta aquí tu precio real por foto extra en MXN
+                    folder: 'img',     // Para clientes reales usa ej: 'clientes/mini-ana'
+                    prefix: 'editorial-',
+                    count: 11,
+                    ext: 'webp'
+                },
+                'SESION-DEMO': {
+                    pin: '1234',
+                    clientName: 'Sesión Completa Infantil · Demo',
+                    packageType: 'Sesión Completa',
+                    date: 'Selección para Edición · 15 fotos incluidas',
+                    mode: 'seleccion',
+                    included: 15,
+                    extraPrice: 120,   // Ajusta aquí tu precio real por foto extra en MXN
+                    folder: 'img',     // Para clientes reales usa ej: 'clientes/sesion-sofia'
+                    prefix: 'infantil-',
+                    count: 16,
+                    ext: 'webp'
+                },
+                'EVENTO-DEMO': {
+                    pin: '1234',
+                    clientName: 'Boda Ana & Luis · Entrega Final',
+                    packageType: 'Evento · Selección Curada',
+                    date: 'Cobertura Completa · Sin límite de descarga',
+                    mode: 'entrega',
+                    included: 0,
+                    extraPrice: 0,
+                    folder: 'img',     // Para clientes reales usa ej: 'clientes/boda-ana-luis'
+                    prefix: 'boda-',
+                    count: 12,
+                    ext: 'webp'
+                }
+            };
+
+            // Referencias del DOM
+            const loginView = document.getElementById('loginView');
+            const galleryView = document.getElementById('galleryView');
+            const loginForm = document.getElementById('loginForm');
+            const inputGalleryCode = document.getElementById('inputGalleryCode');
+            const inputGalleryPin = document.getElementById('inputGalleryPin');
+            const loginError = document.getElementById('loginError');
+
+            const headerGalleryBadge = document.getElementById('headerGalleryBadge');
+            const headerGalleryName = document.getElementById('headerGalleryName');
+            const logoutBtn = document.getElementById('logoutBtn');
+
+            const galleryModePill = document.getElementById('galleryModePill');
+            const galleryDateText = document.getElementById('galleryDateText');
+            const galleryTitle = document.getElementById('galleryTitle');
+            const galleryInstructions = document.getElementById('galleryInstructions');
+            const packageSummaryCard = document.getElementById('packageSummaryCard');
+            const pkgTypeLabel = document.getElementById('pkgTypeLabel');
+            const pkgIncludedNum = document.getElementById('pkgIncludedNum');
+            const pkgExtraPrice = document.getElementById('pkgExtraPrice');
+
+            const selectionFilters = document.getElementById('selectionFilters');
+            const deliveryBannerText = document.getElementById('deliveryBannerText');
+            const selectionActionBar = document.getElementById('selectionActionBar');
+            const countAllPhotos = document.getElementById('countAllPhotos');
+            const countSelectedBadge = document.getElementById('countSelectedBadge');
+            const counterMainText = document.getElementById('counterMainText');
+            const counterExtraText = document.getElementById('counterExtraText');
+            const openSubmitModalBtn = document.getElementById('openSubmitModalBtn');
+
+            const emptySelectedState = document.getElementById('emptySelectedState');
+            const clientPhotoGrid = document.getElementById('clientPhotoGrid');
+
+            // Referencias del visor ampliado
+            const proofLightbox = document.getElementById('proofLightbox');
+            const lbCounter = document.getElementById('lbCounter');
+            const lbFilename = document.getElementById('lbFilename');
+            const lbImage = document.getElementById('lbImage');
+            const lbWatermark = document.getElementById('lbWatermark');
+            const lbSelectionControls = document.getElementById('lbSelectionControls');
+            const lbDeliveryControls = document.getElementById('lbDeliveryControls');
+            const lbToggleSelectBtn = document.getElementById('lbToggleSelectBtn');
+            const lbHeartIcon = document.getElementById('lbHeartIcon');
+            const lbSelectBtnText = document.getElementById('lbSelectBtnText');
+            const lbNoteInput = document.getElementById('lbNoteInput');
+            const lbDownloadBtn = document.getElementById('lbDownloadBtn');
+
+            // Referencias del modal de envío
+            const submitModal = document.getElementById('submitModal');
+            const modalSelectedCount = document.getElementById('modalSelectedCount');
+            const modalPackageInfo = document.getElementById('modalPackageInfo');
+            const modalExtraBox = document.getElementById('modalExtraBox');
+            const modalExtraCount = document.getElementById('modalExtraCount');
+            const modalExtraTotal = document.getElementById('modalExtraTotal');
+            const modalPhotoList = document.getElementById('modalPhotoList');
+            const generalClientComment = document.getElementById('generalClientComment');
+            const toastMessage = document.getElementById('toastMessage');
+
+            // Estado en memoria de la sesión actual
+            let activeGalleryCode = null;
+            let activeGallery = null;
+            let galleryPhotos = [];
+            let displayedPhotos = [];
+            let selectedIds = new Set();
+            let photoNotes = {};
+            let activeViewFilter = 'all';
+            let currentLightboxIdx = 0;
+            let toastTimer = null;
+
+            document.getElementById('footerYear').textContent = new Date().getFullYear();
+
+            // Muestra un aviso discreto sin usar alert()
+            const showToast = (msg) => {
+                clearTimeout(toastTimer);
+                toastMessage.textContent = msg;
+                toastMessage.classList.remove('hidden');
+                toastTimer = setTimeout(() => toastMessage.classList.add('hidden'), 2800);
+            };
+
+            // Construye la malla diagonal sutil + sello central translúcido
+            const buildWatermarkMarkup = (isLarge = false) => {
+                const textSize = isLarge ? 'text-xs sm:text-sm' : 'text-[9px] sm:text-[11px]';
+                const centerSize = isLarge ? 'text-base sm:text-2xl' : 'text-xs sm:text-sm';
+                const stamps = Array.from({ length: 8 }, () =>
+                    `<span class="watermark-text font-serif uppercase ${textSize}">Nahum Photography</span>`
+                ).join('');
+
+                return `
+                    <div class="watermark-grid">${stamps}</div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <span class="watermark-center-stamp font-serif uppercase -rotate-12 ${centerSize}">
+                            Nahum Photography
+                        </span>
+                    </div>
+                `;
+            };
+
+            // Descarga segura sin sacar al cliente de la galería ni perder su lugar
+            const downloadPhoto = async (photo) => {
+                if (!photo) return;
+                showToast(`Preparando descarga: ${photo.filename}...`);
+
+                try {
+                    // En Netlify, dominio propio o Live Server descarga el archivo directo sin cambiar de página
+                    const response = await fetch(photo.src);
+                    if (!response.ok) throw new Error('No se pudo obtener el archivo');
+                    const blob = await response.blob();
+                    const blobUrl = URL.createObjectURL(blob);
+
+                    const link = document.createElement('a');
+                    link.href = blobUrl;
+                    link.download = photo.filename;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+
+                    setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+                    showToast(`Descargada: ${photo.filename}`);
+                } catch (err) {
+                    // Respaldo al probar desde disco local (file://): abre en pestaña nueva manteniendo tu galería abierta
+                    window.open(photo.src, '_blank', 'noopener,noreferrer');
+                    showToast('Abierta en pestaña nueva (en Netlify se descarga directo a tu equipo)');
+                }
+            };
+
+            // Genera la lista de fotografías de la galería activa
+            const buildGalleryPhotos = (gallery) => {
+                const list = [];
+                for (let i = 1; i <= gallery.count; i++) {
+                    const num = String(i).padStart(2, '0');
+                    const filename = `${gallery.prefix}${num}.${gallery.ext}`;
+                    list.push({
+                        id: `${gallery.prefix}${num}`,
+                        number: num,
+                        filename,
+                        src: `${gallery.folder}/${filename}`
+                    });
+                }
+                return list;
+            };
+
+            // Actualiza contadores de paquete y fotos adicionales
+            const updateSelectionCounters = () => {
+                if (!activeGallery || activeGallery.mode !== 'seleccion') return;
+
+                const totalSelected = selectedIds.size;
+                const included = activeGallery.included;
+                const extraCount = Math.max(0, totalSelected - included);
+                const extraTotal = extraCount * activeGallery.extraPrice;
+
+                countAllPhotos.textContent = galleryPhotos.length;
+                countSelectedBadge.textContent = totalSelected;
+
+                counterMainText.textContent = `${totalSelected} de ${included} seleccionadas`;
+
+                if (extraCount > 0) {
+                    counterExtraText.textContent = `+${extraCount} extra ($${extraTotal.toLocaleString('es-MX')} MXN)`;
+                    counterExtraText.classList.remove('hidden');
+                } else {
+                    counterExtraText.classList.add('hidden');
+                }
+
+                openSubmitModalBtn.disabled = totalSelected === 0;
+            };
+
+            // Abre una galería autenticada
+            const openGallery = (code) => {
+                const gallery = CLIENT_GALLERIES[code];
+                if (!gallery) return;
+
+                activeGalleryCode = code;
+                activeGallery = gallery;
+                galleryPhotos = buildGalleryPhotos(gallery);
+                selectedIds = new Set();
+                photoNotes = {};
+                activeViewFilter = 'all';
+
+                // Encabezado
+                headerGalleryName.textContent = gallery.clientName;
+                headerGalleryBadge.classList.remove('hidden');
+                logoutBtn.classList.remove('hidden');
+
+                galleryTitle.textContent = gallery.clientName;
+                galleryDateText.textContent = gallery.date;
+
+                const isSelectionMode = gallery.mode === 'seleccion';
+
+                if (isSelectionMode) {
+                    galleryModePill.textContent = gallery.packageType || 'Selección para Edición';
+                    galleryModePill.className = 'px-3 py-1 rounded-full text-[10px] uppercase tracking-[0.2em] bg-nahum-mint text-black';
+                    galleryInstructions.textContent = 'Marca con el corazón las fotografías que deseas que editemos con retoque editorial. Puedes ampliar cualquier foto para revisar detalles, agregar notas específicas y enviarnos tu selección al terminar.';
+                    packageSummaryCard.classList.remove('hidden');
+                    pkgTypeLabel.textContent = `${gallery.packageType || 'Tu paquete'} incluye`;
+                    pkgIncludedNum.textContent = gallery.included;
+                    pkgExtraPrice.textContent = gallery.extraPrice.toLocaleString('es-MX');
+
+                    selectionFilters.classList.remove('hidden');
+                    selectionActionBar.classList.remove('hidden');
+                    deliveryBannerText.classList.add('hidden');
+                } else {
+                    galleryModePill.textContent = gallery.packageType || 'Entrega Final';
+                    galleryModePill.className = 'px-3 py-1 rounded-full text-[10px] uppercase tracking-[0.2em] bg-black text-white';
+                    galleryInstructions.textContent = 'Aquí tienes la selección completa de tu evento, curada y editada por Nahum Photography. Puedes explorar cada fotografía en pantalla completa y descargar todas las que desees sin límite.';
+                    packageSummaryCard.classList.add('hidden');
+
+                    selectionFilters.classList.add('hidden');
+                    selectionActionBar.classList.add('hidden');
+                    deliveryBannerText.classList.remove('hidden');
+                }
+
+                loginView.classList.add('hidden');
+                galleryView.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+
+                updateViewFilterStyles();
+                updateSelectionCounters();
+                renderPhotoGrid();
+            };
+
+            // Cierra la sesión actual de galería
+            const closeGallerySession = () => {
+                activeGalleryCode = null;
+                activeGallery = null;
+                galleryPhotos = [];
+                displayedPhotos = [];
+                selectedIds = new Set();
+                photoNotes = {};
+                headerGalleryBadge.classList.add('hidden');
+                logoutBtn.classList.add('hidden');
+                galleryView.classList.add('hidden');
+                loginView.classList.remove('hidden');
+                inputGalleryPin.value = '';
+                loginError.classList.add('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+
+            // Marca o desmarca una fotografía
+            const togglePhotoSelection = (photoId) => {
+                if (!activeGallery || activeGallery.mode !== 'seleccion') return;
+
+                if (selectedIds.has(photoId)) {
+                    selectedIds.delete(photoId);
+                } else {
+                    selectedIds.add(photoId);
+                    if (selectedIds.size === activeGallery.included) {
+                        showToast(`Completaste las ${activeGallery.included} fotos de tu paquete`);
+                    } else if (selectedIds.size > activeGallery.included) {
+                        const extras = selectedIds.size - activeGallery.included;
+                        showToast(`+${extras} foto adicional ($${(extras * activeGallery.extraPrice).toLocaleString('es-MX')} MXN)`);
+                    }
+                }
+
+                updateSelectionCounters();
+                renderPhotoGrid();
+
+                if (!proofLightbox.classList.contains('hidden')) {
+                    updateLightboxView();
+                }
+            };
+
+            // Actualiza estilos de los botones "Todas" / "Seleccionadas"
+            const updateViewFilterStyles = () => {
+                document.querySelectorAll('.view-filter-btn').forEach(btn => {
+                    if (btn.dataset.viewFilter === activeViewFilter) {
+                        btn.classList.remove('bg-neutral-100', 'text-neutral-700', 'hover:bg-nahum-mint', 'hover:text-black');
+                        btn.classList.add('bg-black', 'text-white');
+                    } else {
+                        btn.classList.remove('bg-black', 'text-white');
+                        btn.classList.add('bg-neutral-100', 'text-neutral-700', 'hover:bg-nahum-mint', 'hover:text-black');
+                    }
+                });
+            };
+
+            // Dibuja la cuadrícula de fotografías del cliente
+            const renderPhotoGrid = () => {
+                if (!activeGallery) return;
+
+                const isSelectionMode = activeGallery.mode === 'seleccion';
+                displayedPhotos = (isSelectionMode && activeViewFilter === 'selected')
+                    ? galleryPhotos.filter(p => selectedIds.has(p.id))
+                    : [...galleryPhotos];
+
+                clientPhotoGrid.innerHTML = '';
+
+                if (displayedPhotos.length === 0) {
+                    emptySelectedState.classList.remove('hidden');
+                    return;
+                }
+                emptySelectedState.classList.add('hidden');
+
+                displayedPhotos.forEach((photo, idx) => {
+                    const isSelected = selectedIds.has(photo.id);
+                    const hasNote = Boolean(photoNotes[photo.id]);
+
+                    const card = document.createElement('div');
+                    card.className = `proof-card group relative break-inside-avoid rounded-2xl overflow-hidden bg-neutral-100 border transition-all duration-300 ${
+                        isSelected ? 'border-black ring-2 ring-black/80 shadow-md' : 'border-neutral-200/80 hover:border-neutral-400'
+                    }`;
+
+                    card.innerHTML = `
+                        <div class="relative overflow-hidden cursor-pointer photo-open-trigger">
+                            <img src="${photo.src}"
+                                 onerror="this.src='https://placehold.co/800x1000/e5e5e5/000000?text=${encodeURIComponent(photo.filename)}'"
+                                 alt="${photo.filename}"
+                                 loading="lazy"
+                                 decoding="async"
+                                 draggable="false"
+                                 class="proof-img w-full h-auto block">
+
+                            ${isSelectionMode ? `
+                                <!-- Marca de agua reforzada (cubre toda la foto) -->
+                                <div class="watermark-overlay absolute inset-0 flex items-center justify-center">
+                                    ${buildWatermarkMarkup(false)}
+                                </div>
+                            ` : ''}
+
+                            <!-- Etiqueta superior izquierda si tiene nota de retoque -->
+                            ${hasNote ? `
+                                <span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full bg-nahum-mint text-black text-[10px] uppercase tracking-[0.16em] shadow-sm">
+                                    Con nota
+                                </span>
+                            ` : ''}
+
+                            <!-- Botón de corazón superior derecho (solo modo selección) -->
+                            ${isSelectionMode ? `
+                                <button type="button"
+                                        aria-label="${isSelected ? 'Quitar selección' : 'Seleccionar foto'}"
+                                        class="select-toggle-btn absolute top-3 right-3 z-10 w-10 h-10 rounded-full flex items-center justify-center shadow-md transition-all duration-200 ${
+                                            isSelected
+                                                ? 'bg-black text-nahum-mint scale-105'
+                                                : 'bg-white/90 text-black hover:bg-black hover:text-white'
+                                        }">
+                                    <svg class="w-5 h-5" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="${isSelected ? 'currentColor' : 'none'}">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                    </svg>
+                                </button>
+                            ` : ''}
+                        </div>
+
+                        <!-- Pie de tarjeta con nombre y acción -->
+                        <div class="px-4 py-3 bg-white flex items-center justify-between gap-2">
+                            <button type="button" class="photo-open-trigger text-xs uppercase tracking-[0.16em] text-neutral-700 hover:text-black truncate">
+                                ${photo.id}
+                            </button>
+
+                            ${isSelectionMode ? `
+                                <button type="button" class="photo-open-trigger text-[10px] uppercase tracking-[0.16em] text-neutral-400 hover:text-black transition-colors shrink-0">
+                                    ${hasNote ? 'Editar nota' : 'Ampliar'}
+                                </button>
+                            ` : `
+                                <button type="button"
+                                        class="photo-download-btn inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] text-black hover:text-nahum-plum transition-colors shrink-0">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                                    </svg>
+                                    <span>Descargar</span>
+                                </button>
+                            `}
+                        </div>
+                    `;
+
+                    // Eventos de cada tarjeta
+                    card.querySelectorAll('.photo-open-trigger').forEach(el => {
+                        el.addEventListener('click', () => openLightbox(idx));
+                    });
+
+                    const downloadBtn = card.querySelector('.photo-download-btn');
+                    if (downloadBtn) {
+                        downloadBtn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            downloadPhoto(photo);
+                        });
+                    }
+
+                    const toggleBtn = card.querySelector('.select-toggle-btn');
+                    if (toggleBtn) {
+                        toggleBtn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            togglePhotoSelection(photo.id);
+                        });
+                    }
+
+                    clientPhotoGrid.appendChild(card);
+                });
+            };
+
+            // ==================== VISOR AMPLIADO ====================
+            const updateLightboxView = () => {
+                const photo = displayedPhotos[currentLightboxIdx];
+                if (!photo || !activeGallery) return;
+
+                const isSelectionMode = activeGallery.mode === 'seleccion';
+                const isSelected = selectedIds.has(photo.id);
+
+                lbImage.src = photo.src;
+                lbImage.alt = photo.filename;
+                lbCounter.textContent = `${String(currentLightboxIdx + 1).padStart(2, '0')} / ${String(displayedPhotos.length).padStart(2, '0')}`;
+                lbFilename.textContent = photo.id;
+
+                if (isSelectionMode) {
+                    lbWatermark.innerHTML = buildWatermarkMarkup(true);
+                    lbWatermark.classList.remove('hidden');
+                    lbSelectionControls.classList.remove('hidden');
+                    lbDeliveryControls.classList.add('hidden');
+                    lbNoteInput.value = photoNotes[photo.id] || '';
+
+                    if (isSelected) {
+                        lbToggleSelectBtn.className = 'shrink-0 px-5 py-3 rounded-full text-xs uppercase tracking-[0.18em] transition-all flex items-center justify-center gap-2 bg-nahum-mint text-black';
+                        lbHeartIcon.setAttribute('fill', 'currentColor');
+                        lbSelectBtnText.textContent = 'Seleccionada';
+                    } else {
+                        lbToggleSelectBtn.className = 'shrink-0 px-5 py-3 rounded-full text-xs uppercase tracking-[0.18em] transition-all flex items-center justify-center gap-2 bg-white/15 text-white hover:bg-white hover:text-black';
+                        lbHeartIcon.setAttribute('fill', 'none');
+                        lbSelectBtnText.textContent = 'Seleccionar';
+                    }
+                } else {
+                    lbWatermark.innerHTML = '';
+                    lbWatermark.classList.add('hidden');
+                    lbSelectionControls.classList.add('hidden');
+                    lbDeliveryControls.classList.remove('hidden');
+                }
+            };
+
+            const openLightbox = (index) => {
+                currentLightboxIdx = index;
+                updateLightboxView();
+                proofLightbox.classList.remove('hidden');
+                proofLightbox.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            };
+
+            const closeLightbox = () => {
+                proofLightbox.classList.add('hidden');
+                proofLightbox.classList.remove('flex');
+                document.body.style.overflow = '';
+            };
+
+            const saveCurrentPhotoNote = () => {
+                const photo = displayedPhotos[currentLightboxIdx];
+                if (!photo) return;
+                const noteText = lbNoteInput.value.trim();
+
+                if (noteText) {
+                    photoNotes[photo.id] = noteText;
+                    // Si el cliente escribe una nota en una foto, la selecciona automáticamente
+                    if (!selectedIds.has(photo.id)) {
+                        selectedIds.add(photo.id);
+                    }
+                    showToast('Nota de retoque guardada');
+                } else {
+                    delete photoNotes[photo.id];
+                    showToast('Nota eliminada');
+                }
+
+                updateSelectionCounters();
+                renderPhotoGrid();
+                updateLightboxView();
+            };
+
+            // ==================== MODAL DE CONFIRMACIÓN (WHATSAPP) ====================
+            const openSubmitModal = () => {
+                if (!activeGallery || selectedIds.size === 0) return;
+
+                const selectedPhotos = galleryPhotos.filter(p => selectedIds.has(p.id));
+                const total = selectedPhotos.length;
+                const extraCount = Math.max(0, total - activeGallery.included);
+                const extraCost = extraCount * activeGallery.extraPrice;
+
+                modalSelectedCount.textContent = total;
+                modalPackageInfo.textContent = `${activeGallery.packageType || 'Paquete'} (${activeGallery.included} fotos)`;
+                modalExtraCount.textContent = extraCount;
+
+                if (extraCount > 0) {
+                    modalExtraTotal.textContent = `+$${extraCost.toLocaleString('es-MX')} MXN ($${activeGallery.extraPrice} c/u)`;
+                    modalExtraBox.className = 'p-4 rounded-2xl bg-nahum-plum/10 border border-nahum-plum/30';
+                    modalExtraCount.className = 'font-serif text-3xl text-nahum-plum mt-1';
+                } else {
+                    modalExtraTotal.textContent = 'Sin costo adicional';
+                    modalExtraBox.className = 'p-4 rounded-2xl bg-neutral-50 border border-neutral-200/70';
+                    modalExtraCount.className = 'font-serif text-3xl text-black mt-1';
+                }
+
+                modalPhotoList.innerHTML = '';
+                selectedPhotos.forEach((photo, i) => {
+                    const note = photoNotes[photo.id];
+                    const li = document.createElement('li');
+                    li.className = 'px-3.5 py-2.5 rounded-xl bg-neutral-50 border border-neutral-200/60 flex flex-col gap-0.5';
+                    li.innerHTML = `
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs uppercase tracking-[0.16em] text-black font-medium">${i + 1}. ${photo.id}</span>
+                            ${note ? '<span class="text-[10px] uppercase tracking-[0.15em] text-nahum-plum">Con nota</span>' : ''}
+                        </div>
+                        ${note ? `<p class="text-xs text-neutral-600 italic">“${note}”</p>` : ''}
+                    `;
+                    modalPhotoList.appendChild(li);
+                });
+
+                submitModal.classList.remove('hidden');
+                submitModal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            };
+
+            const closeSubmitModal = () => {
+                submitModal.classList.add('hidden');
+                submitModal.classList.remove('flex');
+                document.body.style.overflow = '';
+            };
+
+            const sendSelectionToWhatsApp = () => {
+                if (!activeGallery || selectedIds.size === 0) return;
+
+                const selectedPhotos = galleryPhotos.filter(p => selectedIds.has(p.id));
+                const extraCount = Math.max(0, selectedPhotos.length - activeGallery.included);
+                const extraCost = extraCount * activeGallery.extraPrice;
+                const generalComment = generalClientComment.value.trim();
+
+                let lines = [
+                    `Hola Nahum Photography, envío mi selección para edición:`,
+                    ``,
+                    `*Galería:* ${activeGallery.clientName} (${activeGalleryCode})`,
+                    `*Paquete:* ${activeGallery.packageType || 'Sesión'} (${activeGallery.included} fotos incluidas)`,
+                    `*Seleccionadas:* ${selectedPhotos.length} fotos`
+                ];
+
+                if (extraCount > 0) {
+                    lines.push(`*Fotos adicionales:* ${extraCount} (+$${extraCost.toLocaleString('es-MX')} MXN)`);
+                }
+
+                lines.push(``, `*Lista de fotografías:*`);
+                selectedPhotos.forEach((photo, idx) => {
+                    const note = photoNotes[photo.id];
+                    lines.push(note ? `${idx + 1}. ${photo.id} — Nota: ${note}` : `${idx + 1}. ${photo.id}`);
+                });
+
+                if (generalComment) {
+                    lines.push(``, `*Comentario general:* ${generalComment}`);
+                }
+
+                const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+                window.open(waUrl, '_blank', 'noopener,noreferrer');
+                showToast('Abriendo WhatsApp con tu selección');
+            };
+
+            // ==================== EVENTOS GENERALES ====================
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const code = inputGalleryCode.value.trim().toUpperCase();
+                const pin = inputGalleryPin.value.trim();
+                const gallery = CLIENT_GALLERIES[code];
+
+                if (gallery && gallery.pin === pin) {
+                    loginError.classList.add('hidden');
+                    openGallery(code);
+                } else {
+                    loginError.classList.remove('hidden');
+                }
+            });
+
+            // Botones de demostración rápida
+            document.querySelectorAll('.demo-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    inputGalleryCode.value = btn.dataset.demoCode;
+                    inputGalleryPin.value = btn.dataset.demoPin;
+                    loginError.classList.add('hidden');
+                    openGallery(btn.dataset.demoCode);
+                });
+            });
+
+            logoutBtn.addEventListener('click', closeGallerySession);
+
+            // Filtros "Todas" / "Seleccionadas"
+            document.querySelectorAll('.view-filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeViewFilter = btn.dataset.viewFilter;
+                    updateViewFilterStyles();
+                    renderPhotoGrid();
+                });
+            });
+
+            document.getElementById('resetFilterToAllBtn').addEventListener('click', () => {
+                activeViewFilter = 'all';
+                updateViewFilterStyles();
+                renderPhotoGrid();
+            });
+
+            // Visor ampliado
+            document.getElementById('lbCloseBtn').addEventListener('click', closeLightbox);
+            document.getElementById('lbPrevBtn').addEventListener('click', () => {
+                currentLightboxIdx = (currentLightboxIdx - 1 + displayedPhotos.length) % displayedPhotos.length;
+                updateLightboxView();
+            });
+            document.getElementById('lbNextBtn').addEventListener('click', () => {
+                currentLightboxIdx = (currentLightboxIdx + 1) % displayedPhotos.length;
+                updateLightboxView();
+            });
+            lbToggleSelectBtn.addEventListener('click', () => {
+                const photo = displayedPhotos[currentLightboxIdx];
+                if (photo) togglePhotoSelection(photo.id);
+            });
+            document.getElementById('lbSaveNoteBtn').addEventListener('click', saveCurrentPhotoNote);
+            lbDownloadBtn.addEventListener('click', () => {
+                const photo = displayedPhotos[currentLightboxIdx];
+                if (photo) downloadPhoto(photo);
+            });
+            lbNoteInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    saveCurrentPhotoNote();
+                }
+            });
+            proofLightbox.addEventListener('click', (e) => {
+                if (e.target === proofLightbox) closeLightbox();
+            });
+
+            // Modal de envío
+            openSubmitModalBtn.addEventListener('click', openSubmitModal);
+            document.getElementById('closeSubmitModalBtn').addEventListener('click', closeSubmitModal);
+            submitModal.addEventListener('click', (e) => {
+                if (e.target === submitModal) closeSubmitModal();
+            });
+            document.getElementById('sendWhatsAppSelectionBtn').addEventListener('click', sendSelectionToWhatsApp);
+
+            // Protección básica contra clic derecho sobre fotos en modo selección
+            document.addEventListener('contextmenu', (e) => {
+                if (activeGallery && activeGallery.mode === 'seleccion' && e.target.closest('.proof-card, #lbImageWrapper')) {
+                    e.preventDefault();
+                    showToast('Fotografía protegida · Selecciona tus favoritas para edición');
+                }
+            });
+
+            // Atajos de teclado
+            document.addEventListener('keydown', (e) => {
+                if (!submitModal.classList.contains('hidden')) {
+                    if (e.key === 'Escape') closeSubmitModal();
+                    return;
+                }
+                if (!proofLightbox.classList.contains('hidden')) {
+                    const isTypingNote = document.activeElement === lbNoteInput;
+                    if (e.key === 'Escape') closeLightbox();
+                    if (!isTypingNote && e.key === 'ArrowLeft') {
+                        currentLightboxIdx = (currentLightboxIdx - 1 + displayedPhotos.length) % displayedPhotos.length;
+                        updateLightboxView();
+                    }
+                    if (!isTypingNote && e.key === 'ArrowRight') {
+                        currentLightboxIdx = (currentLightboxIdx + 1) % displayedPhotos.length;
+                        updateLightboxView();
+                    }
+                }
+            });
+
+            // Escudo temporal contra PrintScreen en modo selección
+            document.addEventListener('keyup', (e) => {
+                if (e.key === 'PrintScreen' && activeGallery && activeGallery.mode === 'seleccion') {
+                    galleryView.classList.add('screenshot-shield');
+                    proofLightbox.classList.add('screenshot-shield');
+                    showToast('Las capturas están protegidas en esta galería de selección');
+                    setTimeout(() => {
+                        galleryView.classList.remove('screenshot-shield');
+                        proofLightbox.classList.remove('screenshot-shield');
+                    }, 1800);
+                }
+            });
+
+            // Prellena el código si el enlace incluye ?galeria=CODIGO
+            const urlParams = new URLSearchParams(window.location.search);
+            const paramGallery = urlParams.get('galeria');
+            if (paramGallery) {
+                inputGalleryCode.value = paramGallery.trim().toUpperCase();
+                inputGalleryPin.focus();
+            }
+        });
+    </script>
+</body>
+</html>

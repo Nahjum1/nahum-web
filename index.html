@@ -1,0 +1,2897 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nahum Photography | Estudio Fotográfico Editorial en Hidalgo, CDMX, Puebla, Querétaro y Morelos</title>
+    <meta name="description" content="Nahum Photography: Estudio fotográfico boutique en Santa Matilde, Hidalgo. Bodas, XV Años, Beauty, Retrato, Maternidad y Fotografía Comercial en Hidalgo, CDMX, Puebla, Querétaro y Morelos.">
+
+    <!-- Google Fonts: Goudy Bookletter 1911, Didact Gothic y Sacramento -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Didact+Gothic&family=Goudy+Bookletter+1911&family=Sacramento&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Configuración personalizada de Tailwind para la identidad de Nahum Photography -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Goudy Bookletter 1911"', 'Georgia', 'serif'],
+                        sans: ['"Didact Gothic"', 'system-ui', 'sans-serif'],
+                        script: ['"Sacramento"', 'cursive'],
+                    },
+                    colors: {
+                        nahum: {
+                            white: '#FFFFFF',
+                            black: '#000000',
+                            mint: '#CBF5E1',
+                            plum: '#6C396E',
+                            crimson: '#610C13',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos base editoriales y transiciones suaves */
+        body {
+            background-color: #FFFFFF;
+            color: #000000;
+            font-family: 'Didact Gothic', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Transición de diapositivas del Hero */
+        .hero-slide {
+            opacity: 0;
+            transition: opacity 1.1s ease-in-out;
+            pointer-events: none;
+        }
+        .hero-slide.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Efecto zoom sutil en imágenes del portafolio */
+        .portfolio-img {
+            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .portfolio-card:hover .portfolio-img {
+            transform: scale(1.03);
+        }
+
+        /* Scrollbar minimalista */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFFFFF;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4D4D4;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6C396E;
+        }
+
+        /* Oculta la barra de desplazamiento horizontal en los filtros móviles */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-white text-black antialiased selection:bg-nahum-mint selection:text-black">
+
+    <!-- ==================== NAVEGACIÓN FIJA MINIMALISTA ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-white/85 backdrop-blur-md border-b border-neutral-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logotipo Nahum Photography (ruta relativa local con respaldo tipográfico) -->
+                <a href="#inicio" class="group flex items-center focus:outline-none">
+                    <img src="logo.png"
+                         alt="Nahum Photography"
+                         onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                         class="h-10 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]">
+                    <span class="hidden flex-col items-start leading-none">
+                        <span class="font-serif text-3xl sm:text-4xl tracking-tight text-black">Nahúm</span>
+                        <span class="text-[9px] uppercase tracking-[0.38em] text-neutral-600 mt-0.5">Photography</span>
+                    </span>
+                </a>
+
+                <!-- Enlaces de navegación (Escritorio) -->
+                <nav class="hidden md:flex items-center space-x-8 text-xs uppercase tracking-[0.2em] text-neutral-800">
+                    <a href="#inicio" class="hover:text-nahum-plum transition-colors">Inicio</a>
+                    <a href="#portafolio" class="hover:text-nahum-plum transition-colors">Portafolio</a>
+                    <a href="#video" class="hover:text-nahum-plum transition-colors">Video</a>
+                    <a href="#servicios" class="hover:text-nahum-plum transition-colors">Servicios</a>
+                    <a href="#estudio" class="hover:text-nahum-plum transition-colors">Estudio</a>
+                    <a href="#agenda" class="hover:text-nahum-plum transition-colors">Agenda</a>
+                    <a href="#contacto" class="hover:text-nahum-plum transition-colors">Contacto</a>
+                    <!-- STANDBY: Área de Clientes pausada hasta contar con dominio y hosting definitivo
+                    <a href="clientes.html" class="px-5 py-2.5 rounded-full border border-black text-black hover:bg-black hover:text-white transition-all duration-300">
+                        Área de Clientes
+                    </a>
+                    -->
+                </nav>
+
+                <!-- Botón menú móvil -->
+                <button id="mobileMenuBtn" type="button" aria-label="Abrir menú" class="md:hidden p-2.5 rounded-xl text-black hover:bg-neutral-100 transition-colors">
+                    <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú desplegable móvil -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-neutral-200 px-6 py-6 space-y-4">
+            <a href="#inicio" class="mobile-link block text-xs uppercase tracking-[0.22em] py-2 text-neutral-800 hover:text-nahum-plum">Inicio</a>
+            <a href="#portafolio" class="mobile-link block text-xs uppercase tracking-[0.22em] py-2 text-neutral-800 hover:text-nahum-plum">Portafolio</a>
+            <a href="#video" class="mobile-link block text-xs uppercase tracking-[0.22em] py-2 text-neutral-800 hover:text-nahum-plum">Video</a>
+            <a href="#servicios" class="mobile-link block text-xs uppercase tracking-[0.22em] py-2 text-neutral-800 hover:text-nahum-plum">Servicios</a>
+            <a href="#estudio" class="mobile-link block text-xs uppercase tracking-[0.22em] py-2 text-neutral-800 hover:text-nahum-plum">Estudio</a>
+            <a href="#agenda" class="mobile-link block text-xs uppercase tracking-[0.22em] py-2 text-neutral-800 hover:text-nahum-plum">Agenda</a>
+            <a href="#contacto" class="mobile-link block text-xs uppercase tracking-[0.22em] py-2 text-neutral-800 hover:text-nahum-plum">Contacto</a>
+            <!-- STANDBY: Área de Clientes pausada hasta contar con dominio y hosting definitivo
+            <a href="clientes.html" class="mobile-link block text-center w-full mt-2 py-3 rounded-full border border-black text-xs uppercase tracking-[0.2em] text-black hover:bg-black hover:text-white transition-colors">
+                Área de Clientes
+            </a>
+            -->
+        </div>
+    </header>
+
+    <!-- ==================== HERO FULL-BLEED CON SLIDER EDITORIAL (7 DIAPOSITIVAS) ==================== -->
+    <section id="inicio" class="relative w-full h-screen min-h-[620px] max-h-[1080px] overflow-hidden bg-black">
+        <!-- Diapositiva 1: Bodas -->
+        <div class="hero-slide active absolute inset-0 w-full h-full">
+            <img src="img/hero-1.webp"
+                 onerror="this.src='https://placehold.co/1920x1080/1a1a1a/ffffff?text=img/hero-1.webp+-+Bodas'"
+                 alt="Fotografía editorial de bodas - Nahum Photography"
+                 class="w-full h-full object-cover object-center">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/45 via-black/30 to-black/65"></div>
+            <div class="absolute inset-0 flex items-center justify-center text-center px-6">
+                <div class="max-w-4xl mx-auto mt-12">
+                    <p class="font-script text-3xl sm:text-4xl text-nahum-mint mb-3">Historias que perduran</p>
+                    <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl text-white leading-tight tracking-tight mb-5">
+                        Bodas
+                    </h1>
+                    <p class="font-sans text-sm sm:text-lg tracking-wide text-white/90 max-w-2xl mx-auto mb-9">
+                        Capturamos momentos únicos y emociones genuinas en cada capítulo de su historia.
+                    </p>
+                    <a href="#portafolio" data-hero-filter="bodas" class="hero-filter-link inline-block px-8 py-3.5 bg-white text-black text-xs uppercase tracking-[0.2em] rounded-full hover:bg-nahum-mint transition-colors duration-300">
+                        Ver bodas
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diapositiva 2: Retrato Editorial -->
+        <div class="hero-slide absolute inset-0 w-full h-full">
+            <img src="img/hero-2.webp"
+                 onerror="this.src='https://placehold.co/1920x1080/1f1a24/ffffff?text=img/hero-2.webp+-+Retrato+Editorial'"
+                 alt="Retrato editorial de estudio - Nahum Photography"
+                 class="w-full h-full object-cover object-center">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/45 via-black/30 to-black/65"></div>
+            <div class="absolute inset-0 flex items-center justify-center text-center px-6">
+                <div class="max-w-4xl mx-auto mt-12">
+                    <p class="font-script text-3xl sm:text-4xl text-nahum-mint mb-3">Carácter y luz</p>
+                    <h2 class="font-serif text-5xl sm:text-6xl lg:text-7xl text-white leading-tight tracking-tight mb-5">
+                        Retrato Editorial
+                    </h2>
+                    <p class="font-sans text-sm sm:text-lg tracking-wide text-white/90 max-w-2xl mx-auto mb-9">
+                        Tu esencia, iluminada con carácter, sobriedad y elegancia atemporal.
+                    </p>
+                    <a href="#portafolio" data-hero-filter="retrato" class="hero-filter-link inline-block px-8 py-3.5 bg-white text-black text-xs uppercase tracking-[0.2em] rounded-full hover:bg-nahum-mint transition-colors duration-300">
+                        Explorar retratos
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diapositiva 3: Comercial -->
+        <div class="hero-slide absolute inset-0 w-full h-full">
+            <img src="img/hero-3.webp"
+                 onerror="this.src='https://placehold.co/1920x1080/1f1f1f/ffffff?text=img/hero-3.webp+-+Comercial'"
+                 alt="Fotografía comercial de producto - Nahum Photography"
+                 class="w-full h-full object-cover object-center">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/35 to-black/65"></div>
+            <div class="absolute inset-0 flex items-center justify-center text-center px-6">
+                <div class="max-w-4xl mx-auto mt-12">
+                    <p class="font-script text-3xl sm:text-4xl text-nahum-mint mb-3">Producción visual</p>
+                    <h2 class="font-serif text-5xl sm:text-6xl lg:text-7xl text-white leading-tight tracking-tight mb-5">
+                        Comercial
+                    </h2>
+                    <p class="font-sans text-sm sm:text-lg tracking-wide text-white/90 max-w-2xl mx-auto mb-9">
+                        Impacta a tu audiencia con fotografía de producto que eleva el valor de tu marca.
+                    </p>
+                    <a href="#portafolio" data-hero-filter="comercial" class="hero-filter-link inline-block px-8 py-3.5 bg-white text-black text-xs uppercase tracking-[0.2em] rounded-full hover:bg-nahum-mint transition-colors duration-300">
+                        Ver comercial
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diapositiva 4: Fotografía Infantil -->
+        <div class="hero-slide absolute inset-0 w-full h-full">
+            <img src="img/hero-4.webp"
+                 onerror="this.src='https://placehold.co/1920x1080/2a2420/ffffff?text=img/hero-4.webp+-+Fotografia+Infantil'"
+                 alt="Fotografía infantil en luz natural - Nahum Photography"
+                 class="w-full h-full object-cover object-center">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/45 via-black/30 to-black/65"></div>
+            <div class="absolute inset-0 flex items-center justify-center text-center px-6">
+                <div class="max-w-4xl mx-auto mt-12">
+                    <p class="font-script text-3xl sm:text-4xl text-nahum-mint mb-3">Magia y espontaneidad</p>
+                    <h2 class="font-serif text-5xl sm:text-6xl lg:text-7xl text-white leading-tight tracking-tight mb-5">
+                        Fotografía Infantil
+                    </h2>
+                    <p class="font-sans text-sm sm:text-lg tracking-wide text-white/90 max-w-2xl mx-auto mb-9">
+                        Espontaneidad y luz natural para conservar la magia de su infancia para siempre.
+                    </p>
+                    <a href="#portafolio" data-hero-filter="infantil" class="hero-filter-link inline-block px-8 py-3.5 bg-white text-black text-xs uppercase tracking-[0.2em] rounded-full hover:bg-nahum-mint transition-colors duration-300">
+                        Ver galería infantil
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diapositiva 5: XV Años -->
+        <div class="hero-slide absolute inset-0 w-full h-full">
+            <img src="img/hero-5.webp"
+                 onerror="this.src='https://placehold.co/1920x1080/1b2832/ffffff?text=img/hero-5.webp+-+XV+Anos'"
+                 alt="Fotografía de XV Años - Nahum Photography"
+                 class="w-full h-full object-cover object-center">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/45 via-black/30 to-black/65"></div>
+            <div class="absolute inset-0 flex items-center justify-center text-center px-6">
+                <div class="max-w-4xl mx-auto mt-12">
+                    <p class="font-script text-3xl sm:text-4xl text-nahum-mint mb-3">Una nueva etapa</p>
+                    <h2 class="font-serif text-5xl sm:text-6xl lg:text-7xl text-white leading-tight tracking-tight mb-5">
+                        XV Años
+                    </h2>
+                    <p class="font-sans text-sm sm:text-lg tracking-wide text-white/90 max-w-2xl mx-auto mb-9">
+                        Escenarios extraordinarios y arte visual para celebrar el inicio de una nueva etapa.
+                    </p>
+                    <a href="#portafolio" data-hero-filter="xv" class="hero-filter-link inline-block px-8 py-3.5 bg-white text-black text-xs uppercase tracking-[0.2em] rounded-full hover:bg-nahum-mint transition-colors duration-300">
+                        Descubrir XV Años
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diapositiva 6: Belleza -->
+        <div class="hero-slide absolute inset-0 w-full h-full">
+            <img src="img/hero-6.webp"
+                 onerror="this.src='https://placehold.co/1920x1080/1b2d2a/ffffff?text=img/hero-6.webp+-+Belleza'"
+                 alt="Sesión Beauty artística - Nahum Photography"
+                 class="w-full h-full object-cover object-center">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/45 via-black/30 to-black/65"></div>
+            <div class="absolute inset-0 flex items-center justify-center text-center px-6">
+                <div class="max-w-4xl mx-auto mt-12">
+                    <p class="font-script text-3xl sm:text-4xl text-nahum-mint mb-3">Elegancia artística</p>
+                    <h2 class="font-serif text-5xl sm:text-6xl lg:text-7xl text-white leading-tight tracking-tight mb-5">
+                        Belleza
+                    </h2>
+                    <p class="font-sans text-sm sm:text-lg tracking-wide text-white/90 max-w-2xl mx-auto mb-9">
+                        Es tu mejor momento. Fotografía artística que celebra tu estilo con sofisticación.
+                    </p>
+                    <a href="#portafolio" data-hero-filter="beauty" class="hero-filter-link inline-block px-8 py-3.5 bg-white text-black text-xs uppercase tracking-[0.2em] rounded-full hover:bg-nahum-mint transition-colors duration-300">
+                        Ver sesiones Beauty
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diapositiva 7: Embarazo -->
+        <div class="hero-slide absolute inset-0 w-full h-full">
+            <img src="img/hero-7.webp"
+                 onerror="this.src='https://placehold.co/1920x1080/262626/ffffff?text=img/hero-7.webp+-+Embarazo'"
+                 alt="Fotografía de embarazo minimalista - Nahum Photography"
+                 class="w-full h-full object-cover object-center">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/45 via-black/30 to-black/65"></div>
+            <div class="absolute inset-0 flex items-center justify-center text-center px-6">
+                <div class="max-w-4xl mx-auto mt-12">
+                    <p class="font-script text-3xl sm:text-4xl text-nahum-mint mb-3">La dulce espera</p>
+                    <h2 class="font-serif text-5xl sm:text-6xl lg:text-7xl text-white leading-tight tracking-tight mb-5">
+                        Embarazo
+                    </h2>
+                    <p class="font-sans text-sm sm:text-lg tracking-wide text-white/90 max-w-2xl mx-auto mb-9">
+                        La dulce espera retratada con calma, delicadeza y una estética minimalista.
+                    </p>
+                    <a href="#portafolio" data-hero-filter="embarazo" class="hero-filter-link inline-block px-8 py-3.5 bg-white text-black text-xs uppercase tracking-[0.2em] rounded-full hover:bg-nahum-mint transition-colors duration-300">
+                        Ver galería embarazo
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controles del Slider (Flechas) -->
+        <button id="prevSlide" type="button" aria-label="Diapositiva anterior" class="hidden sm:flex absolute left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 backdrop-blur-sm text-white items-center justify-center transition-all">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 19l-7-7 7-7"/>
+            </svg>
+        </button>
+        <button id="nextSlide" type="button" aria-label="Siguiente diapositiva" class="hidden sm:flex absolute right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 backdrop-blur-sm text-white items-center justify-center transition-all">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7"/>
+            </svg>
+        </button>
+
+        <!-- Indicadores de diapositiva (7 puntos) -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex items-center space-x-2.5">
+            <button type="button" data-slide="0" aria-label="Ir a diapositiva 1 - Bodas" class="slide-dot w-8 h-1 rounded-full bg-white transition-all duration-300"></button>
+            <button type="button" data-slide="1" aria-label="Ir a diapositiva 2 - Retrato Editorial" class="slide-dot w-3.5 h-1 rounded-full bg-white/45 hover:bg-white/75 transition-all duration-300"></button>
+            <button type="button" data-slide="2" aria-label="Ir a diapositiva 3 - Comercial" class="slide-dot w-3.5 h-1 rounded-full bg-white/45 hover:bg-white/75 transition-all duration-300"></button>
+            <button type="button" data-slide="3" aria-label="Ir a diapositiva 4 - Fotografía Infantil" class="slide-dot w-3.5 h-1 rounded-full bg-white/45 hover:bg-white/75 transition-all duration-300"></button>
+            <button type="button" data-slide="4" aria-label="Ir a diapositiva 5 - XV Años" class="slide-dot w-3.5 h-1 rounded-full bg-white/45 hover:bg-white/75 transition-all duration-300"></button>
+            <button type="button" data-slide="5" aria-label="Ir a diapositiva 6 - Belleza" class="slide-dot w-3.5 h-1 rounded-full bg-white/45 hover:bg-white/75 transition-all duration-300"></button>
+            <button type="button" data-slide="6" aria-label="Ir a diapositiva 7 - Embarazo" class="slide-dot w-3.5 h-1 rounded-full bg-white/45 hover:bg-white/75 transition-all duration-300"></button>
+        </div>
+    </section>
+
+    <!-- ==================== PORTAFOLIO INTERACTIVO ==================== -->
+    <section id="portafolio" class="py-24 sm:py-32 px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto">
+        <!-- Encabezado Editorial -->
+        <div class="text-center max-w-2xl mx-auto mb-10">
+            <p class="font-script text-3xl text-nahum-plum mb-1">Selección Editorial</p>
+            <h2 class="font-serif text-4xl sm:text-5xl text-black tracking-tight mb-4">Portafolio</h2>
+            <p class="text-neutral-600 text-sm sm:text-base leading-relaxed">
+                Elige la especialidad que te interesa para explorar directamente esa colección. La barra de categorías te acompaña mientras navegas para cambiar en un clic.
+            </p>
+        </div>
+
+        <!-- Barra Sticky de Acceso Rápido por Categoría (siempre accesible al bajar) -->
+        <div class="sticky top-20 z-30 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-10 lg:px-10 py-3.5 mb-10 bg-white/95 backdrop-blur-md border-y border-neutral-200/80 shadow-[0_6px_20px_-14px_rgba(0,0,0,0.12)]">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div id="portfolioFilters" class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 w-full sm:w-auto sm:flex-1 min-w-0">
+                    <!-- Botones generados dinámicamente desde portfolioConfig -->
+                </div>
+                <button id="scrollPortfolioTopBtn" type="button" title="Volver al inicio de la galería"
+                        class="shrink-0 px-3.5 py-1.5 rounded-full border border-neutral-300 text-neutral-700 hover:border-black hover:text-black text-[11px] uppercase tracking-[0.16em] transition-colors flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 15l7-7 7 7"/></svg>
+                    <span>Subir</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Cuadrícula Masonry Editorial (respeta proporciones verticales y horizontales) -->
+        <div id="portfolioGrid" class="columns-1 sm:columns-2 lg:columns-3 gap-5 space-y-5">
+            <!-- Las tarjetas se inyectan desde el script para sincronizar con el Lightbox -->
+        </div>
+
+        <!-- Controles de carga progresiva y regreso rápido -->
+        <div id="portfolioPagination" class="mt-12 flex flex-col items-center justify-center gap-4">
+            <p id="portfolioCountText" class="text-xs uppercase tracking-[0.2em] text-neutral-500"></p>
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <button id="loadMoreBtn" type="button" class="px-8 py-3.5 rounded-full border border-black text-black text-xs uppercase tracking-[0.2em] hover:bg-black hover:text-white transition-all duration-300">
+                    Cargar más de esta categoría
+                </button>
+                <button id="showAllBtn" type="button" class="px-6 py-3.5 rounded-full bg-neutral-100 text-neutral-700 text-xs uppercase tracking-[0.2em] hover:bg-nahum-mint hover:text-black transition-all duration-300">
+                    Ver categoría completa
+                </button>
+                <button id="backToCategoriesBtn" type="button" class="px-6 py-3.5 rounded-full border border-neutral-300 text-neutral-700 text-xs uppercase tracking-[0.2em] hover:border-black hover:text-black transition-all duration-300 inline-flex items-center gap-2">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 15l7-7 7 7"/></svg>
+                    <span>Inicio de galería</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== GALERÍA DE VIDEO (YOUTUBE · FONDO BLANCO) ==================== -->
+    <section id="video" class="py-24 sm:py-32 bg-white text-black border-t border-neutral-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <!-- Encabezado Editorial -->
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14">
+                <div class="max-w-2xl">
+                    <p class="font-script text-3xl text-nahum-plum mb-1">Cine &amp; Movimiento</p>
+                    <h2 class="font-serif text-4xl sm:text-5xl text-black tracking-tight mb-4">Galería de Video</h2>
+                    <p class="text-neutral-600 text-sm sm:text-base leading-relaxed">
+                        Revive la atmósfera, las voces y el ritmo de cada celebración. Haz clic en cualquier producción para reproducirla aquí mismo sin salir del sitio.
+                    </p>
+                </div>
+                <a href="https://youtube.com/@nahum1550" target="_blank" rel="noopener noreferrer"
+                   class="shrink-0 inline-flex items-center gap-2.5 px-6 py-3 rounded-full border border-black text-xs uppercase tracking-[0.2em] text-black hover:bg-black hover:text-white transition-all duration-300 self-start md:self-auto">
+                    <span>Ver canal en YouTube</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                </a>
+            </div>
+
+            <!-- Cuadrícula de Videos (generada desde videoGallery en el script) -->
+            <div id="videoGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Las tarjetas de video se inyectan dinámicamente -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SERVICIOS Y ESPECIALIDADES ==================== -->
+    <section id="servicios" class="py-24 sm:py-32 bg-neutral-50 border-y border-neutral-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <!-- Encabezado -->
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <p class="font-script text-3xl text-nahum-crimson mb-1">Experiencia a la medida</p>
+                <h2 class="font-serif text-4xl sm:text-5xl text-black tracking-tight mb-4">Servicios &amp; Especialidades</h2>
+                <p class="text-neutral-600 text-sm sm:text-base leading-relaxed">
+                    Producción visual de alto nivel diseñada para celebrar los momentos más importantes de tu vida y potenciar el valor de tu marca.
+                </p>
+            </div>
+
+            <!-- 3 Bloques Principales -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                <!-- Bloque 1: Eventos -->
+                <div class="bg-white p-8 sm:p-10 rounded-2xl border border-neutral-200/80 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block text-[11px] uppercase tracking-[0.25em] text-nahum-plum mb-3">01 / Cobertura</span>
+                        <h3 class="font-serif text-3xl text-black mb-4">Eventos Sociales</h3>
+                        <p class="text-neutral-600 text-sm leading-relaxed mb-6">
+                            Narrativa documental y artística que inmortaliza cada lágrima, abrazo y detalle con estética cinematográfica.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-neutral-800 border-t border-neutral-100 pt-5">
+                            <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-nahum-plum"></span>Bodas &amp; Sesiones de Compromiso</li>
+                            <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-nahum-plum"></span>XV Años (Estudio y Cobertura)</li>
+                            <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-nahum-plum"></span>Comuniones, Bautizos &amp; Fiestas</li>
+                        </ul>
+                    </div>
+                    <a href="#contacto" class="mt-8 inline-flex items-center text-xs uppercase tracking-[0.2em] text-black hover:text-nahum-plum transition-colors">
+                        Solicitar disponibilidad
+                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    </a>
+                </div>
+
+                <!-- Bloque 2: Estudio -->
+                <div class="bg-white p-8 sm:p-10 rounded-2xl border border-neutral-200/80 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block text-[11px] uppercase tracking-[0.25em] text-nahum-crimson mb-3">02 / Sesiones</span>
+                        <h3 class="font-serif text-3xl text-black mb-4">Sesiones de Estudio</h3>
+                        <p class="text-neutral-600 text-sm leading-relaxed mb-6">
+                            Dirección de arte, iluminación editorial y escenarios diseñados para resaltar tu autenticidad en cada etapa.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-neutral-800 border-t border-neutral-100 pt-5">
+                            <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-nahum-crimson"></span>Retrato Individual, Beauty &amp; Boudoir</li>
+                            <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-nahum-crimson"></span>Embarazo, Recién Nacido &amp; Infantil</li>
+                            <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-nahum-crimson"></span>Familia, Grupos &amp; Graduaciones</li>
+                        </ul>
+                    </div>
+                    <a href="#contacto" class="mt-8 inline-flex items-center text-xs uppercase tracking-[0.2em] text-black hover:text-nahum-crimson transition-colors">
+                        Agendar sesión
+                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    </a>
+                </div>
+
+                <!-- Bloque 3: Comercial -->
+                <div class="bg-white p-8 sm:p-10 rounded-2xl border border-neutral-200/80 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block text-[11px] uppercase tracking-[0.25em] text-black mb-3">03 / Marcas</span>
+                        <h3 class="font-serif text-3xl text-black mb-4">Fotografía Comercial</h3>
+                        <p class="text-neutral-600 text-sm leading-relaxed mb-6">
+                            Imágenes pulidas y memorables creadas para elevar el posicionamiento de tu marca, producto o campaña publicitaria.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-neutral-800 border-t border-neutral-100 pt-5">
+                            <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-black"></span>Fotografía de Producto &amp; E-commerce</li>
+                            <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-black"></span>Retrato Corporativo &amp; Marca Personal</li>
+                            <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-black"></span>Campañas Editoriales &amp; Gastronomía</li>
+                        </ul>
+                    </div>
+                    <a href="#contacto" class="mt-8 inline-flex items-center text-xs uppercase tracking-[0.2em] text-black hover:text-nahum-plum transition-colors">
+                        Cotizar producción
+                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Banda de Productos y Servicios Adicionales -->
+            <div class="bg-white rounded-2xl border border-neutral-200/80 p-8 sm:p-10">
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                    <div class="lg:max-w-xs">
+                        <span class="text-[11px] uppercase tracking-[0.25em] text-nahum-plum">Complementos</span>
+                        <h3 class="font-serif text-2xl sm:text-3xl text-black mt-1">Acabados &amp; Servicios Adicionales</h3>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 flex-1">
+                        <div class="px-4 py-3 rounded-xl bg-neutral-50 border border-neutral-100 text-sm text-neutral-800 flex items-center gap-2.5">
+                            <span class="w-2 h-2 rounded-full bg-nahum-mint ring-1 ring-neutral-300"></span>Álbumes Fotográficos
+                        </div>
+                        <div class="px-4 py-3 rounded-xl bg-neutral-50 border border-neutral-100 text-sm text-neutral-800 flex items-center gap-2.5">
+                            <span class="w-2 h-2 rounded-full bg-nahum-mint ring-1 ring-neutral-300"></span>Ampliaciones Fine Art
+                        </div>
+                        <div class="px-4 py-3 rounded-xl bg-neutral-50 border border-neutral-100 text-sm text-neutral-800 flex items-center gap-2.5">
+                            <span class="w-2 h-2 rounded-full bg-nahum-mint ring-1 ring-neutral-300"></span>Marcos Personalizados
+                        </div>
+                        <div class="px-4 py-3 rounded-xl bg-neutral-50 border border-neutral-100 text-sm text-neutral-800 flex items-center gap-2.5">
+                            <span class="w-2 h-2 rounded-full bg-nahum-mint ring-1 ring-neutral-300"></span>Retoque Profesional
+                        </div>
+                        <div class="px-4 py-3 rounded-xl bg-neutral-50 border border-neutral-100 text-sm text-neutral-800 flex items-center gap-2.5">
+                            <span class="w-2 h-2 rounded-full bg-nahum-mint ring-1 ring-neutral-300"></span>Fotografía Blanco y Negro
+                        </div>
+                        <div class="px-4 py-3 rounded-xl bg-neutral-50 border border-neutral-100 text-sm text-neutral-800 flex items-center gap-2.5">
+                            <span class="w-2 h-2 rounded-full bg-nahum-mint ring-1 ring-neutral-300"></span>Servicio de Video
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== EL ESTUDIO & COBERTURA ==================== -->
+    <section id="estudio" class="py-24 sm:py-32 px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <!-- Imagen Editorial del Estudio (tu foto local img/estudio.webp) -->
+            <div class="lg:col-span-6 relative">
+                <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-neutral-100">
+                    <img src="img/estudio.webp"
+                         onerror="this.src='https://placehold.co/800x1000/f3f4f6/000000?text=img/estudio.webp'"
+                         alt="Estudio fotográfico Nahum Photography"
+                         class="w-full h-full object-cover">
+                </div>
+                <!-- Tarjeta flotante de filosofía -->
+                <div class="hidden sm:block absolute -bottom-6 -right-6 bg-white p-6 rounded-2xl shadow-lg border border-neutral-100 max-w-xs">
+                    <p class="font-script text-2xl text-nahum-plum mb-1">Nuestra esencia</p>
+                    <p class="font-serif text-lg text-black leading-snug">
+                        “Autenticidad Emocional, Elegancia Artística”
+                    </p>
+                </div>
+            </div>
+
+            <!-- Información del Estudio y Cobertura -->
+            <div class="lg:col-span-6 space-y-8">
+                <div>
+                    <p class="font-script text-3xl text-nahum-plum mb-1">El Estudio</p>
+                    <h2 class="font-serif text-4xl sm:text-5xl text-black tracking-tight mb-5">
+                        Arte visual con calidez y precisión
+                    </h2>
+                    <p class="text-neutral-600 text-sm sm:text-base leading-relaxed">
+                        En <strong>Nahum Photography</strong> combinamos la sensibilidad del retrato editorial con una dirección cercana y profesional. Ya sea en nuestro estudio o en locación, diseñamos cada sesión a tu medida para que disfrutes el proceso y conserves recuerdos de calidad atemporal.
+                    </p>
+                </div>
+
+                <!-- Datos clave en cuadrícula limpia -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 border-t border-neutral-200">
+                    <div>
+                        <h3 class="text-xs uppercase tracking-[0.2em] text-nahum-plum mb-2">Ubicación del Estudio</h3>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Nahum+Photography+Av.+Ley+Agraria+Santa+Matilde+Hidalgo&query_place_id=ChIJ72Rfs0qZ0YURys4ni8nEpuo"
+                           target="_blank" rel="noopener noreferrer"
+                           class="group inline-block text-sm text-neutral-800 hover:text-nahum-plum leading-relaxed transition-colors">
+                            <span>Av. Ley Agraria, Linda Vista,<br>43845 Santa Matilde, Hidalgo, México.</span>
+                            <span class="mt-2 inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.16em] text-nahum-plum group-hover:underline">
+                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                Ver en Google Maps
+                            </span>
+                        </a>
+                    </div>
+                    <div>
+                        <h3 class="text-xs uppercase tracking-[0.2em] text-nahum-plum mb-2">Horario de Atención</h3>
+                        <p class="text-sm text-neutral-800 leading-relaxed">
+                            Domingo a Viernes<br>
+                            11:00 AM – 8:00 PM<br>
+                            <span class="text-xs text-neutral-500">Atención con cita previa y citas en línea</span>
+                        </p>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <h3 class="text-xs uppercase tracking-[0.2em] text-nahum-plum mb-2">Área de Cobertura</h3>
+                        <div class="flex flex-wrap gap-2 mt-2">
+                            <span class="px-4 py-1.5 rounded-full bg-nahum-mint/60 text-black text-xs tracking-wider">Estado de Hidalgo</span>
+                            <span class="px-4 py-1.5 rounded-full bg-neutral-100 text-black text-xs tracking-wider">Ciudad de México (CDMX)</span>
+                            <span class="px-4 py-1.5 rounded-full bg-neutral-100 text-black text-xs tracking-wider">Puebla de Zaragoza</span>
+                            <span class="px-4 py-1.5 rounded-full bg-neutral-100 text-black text-xs tracking-wider">Querétaro</span>
+                            <span class="px-4 py-1.5 rounded-full bg-neutral-100 text-black text-xs tracking-wider">Morelos</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== AGENDA & DISPONIBILIDAD (DIRECTA A WHATSAPP) ==================== -->
+    <section id="agenda" class="py-24 sm:py-32 bg-white border-t border-neutral-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <!-- Encabezado Editorial -->
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <p class="font-script text-3xl text-nahum-plum mb-1">Reserva tu fecha</p>
+                <h2 class="font-serif text-4xl sm:text-5xl text-black tracking-tight mb-4">Agenda &amp; Disponibilidad</h2>
+                <p class="text-neutral-600 text-sm sm:text-base leading-relaxed">
+                    Consulta los días disponibles, elige el tipo de servicio y envía tu solicitud directo a nuestro WhatsApp. Los <strong>sábados</strong> están dedicados a eventos sociales; de <strong>domingo a viernes</strong> realizamos sesiones fotográficas (desde las 6:00 AM) y citas en estudio.
+                </p>
+            </div>
+
+            <!-- Selector de Tipo de Solicitud (3 modalidades reales de trabajo) -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-10" id="agendaTypeTabs">
+                <button type="button" data-agenda-mode="evento"
+                        class="agenda-mode-btn px-5 sm:px-6 py-3 rounded-full text-xs uppercase tracking-[0.18em] bg-black text-white transition-all duration-300">
+                    Evento · Sábados (Boda / XV)
+                </button>
+                <button type="button" data-agenda-mode="sesion"
+                        class="agenda-mode-btn px-5 sm:px-6 py-3 rounded-full text-xs uppercase tracking-[0.18em] bg-neutral-100 text-neutral-700 hover:bg-nahum-mint hover:text-black transition-all duration-300">
+                    Sesión Fotográfica
+                </button>
+                <button type="button" data-agenda-mode="cita"
+                        class="agenda-mode-btn px-5 sm:px-6 py-3 rounded-full text-xs uppercase tracking-[0.18em] bg-neutral-100 text-neutral-700 hover:bg-nahum-mint hover:text-black transition-all duration-300">
+                    Cita en Estudio / Virtual
+                </button>
+            </div>
+
+            <!-- Contenedor Principal de Agenda (Calendario + Formulario Inteligente) -->
+            <div class="bg-white rounded-3xl border border-neutral-200/90 shadow-sm p-5 sm:p-8 lg:p-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+
+                    <!-- COLUMNA IZQUIERDA: Calendario Interactivo -->
+                    <div class="lg:col-span-7 flex flex-col justify-between">
+                        <div>
+                            <!-- Acceso rápido a próximos sábados disponibles (visible en modo Evento) -->
+                            <div id="agendaQuickSaturdays" class="mb-6 p-4 rounded-2xl bg-neutral-50 border border-neutral-200/70">
+                                <p class="text-[11px] uppercase tracking-[0.2em] text-nahum-plum mb-2.5">Próximos sábados disponibles para evento</p>
+                                <div id="agendaQuickSaturdaysList" class="flex flex-wrap gap-2">
+                                    <!-- Botones generados dinámicamente -->
+                                </div>
+                            </div>
+
+                            <!-- Encabezado del Mes -->
+                            <div class="flex items-center justify-between mb-5">
+                                <button id="agendaPrevMonth" type="button" aria-label="Mes anterior"
+                                        class="w-10 h-10 rounded-full border border-neutral-200 hover:border-black flex items-center justify-center text-neutral-700 hover:text-black transition-colors disabled:opacity-30 disabled:cursor-not-allowed">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 19l-7-7 7-7"/></svg>
+                                </button>
+                                <h3 id="agendaMonthTitle" class="font-serif text-2xl sm:text-3xl text-black capitalize"></h3>
+                                <button id="agendaNextMonth" type="button" aria-label="Mes siguiente"
+                                        class="w-10 h-10 rounded-full border border-neutral-200 hover:border-black flex items-center justify-center text-neutral-700 hover:text-black transition-colors">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 5l7 7-7 7"/></svg>
+                                </button>
+                            </div>
+
+                            <!-- Días de la semana (Sábado destacado al extremo derecho) -->
+                            <div class="grid grid-cols-7 gap-1.5 sm:gap-2 text-center mb-2">
+                                <span class="text-[11px] uppercase tracking-[0.16em] text-neutral-500 py-1">Dom</span>
+                                <span class="text-[11px] uppercase tracking-[0.16em] text-neutral-500 py-1">Lun</span>
+                                <span class="text-[11px] uppercase tracking-[0.16em] text-neutral-500 py-1">Mar</span>
+                                <span class="text-[11px] uppercase tracking-[0.16em] text-neutral-500 py-1">Mié</span>
+                                <span class="text-[11px] uppercase tracking-[0.16em] text-neutral-500 py-1">Jue</span>
+                                <span class="text-[11px] uppercase tracking-[0.16em] text-neutral-500 py-1">Vie</span>
+                                <span class="text-[11px] uppercase tracking-[0.16em] text-nahum-plum font-medium py-1">Sáb</span>
+                            </div>
+
+                            <!-- Cuadrícula de días -->
+                            <div id="agendaDaysGrid" class="grid grid-cols-7 gap-1.5 sm:gap-2">
+                                <!-- Días generados dinámicamente -->
+                            </div>
+
+                            <!-- Aviso contextual al tocar un día con regla especial -->
+                            <div id="agendaRuleNotice" class="hidden mt-4 px-4 py-3 rounded-xl bg-neutral-100 border border-neutral-200 text-xs text-neutral-700 leading-relaxed"></div>
+                        </div>
+
+                        <!-- Leyenda editorial del calendario -->
+                        <div class="mt-6 pt-5 border-t border-neutral-100 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] text-neutral-500">
+                            <span class="inline-flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-nahum-plum/20 border border-nahum-plum"></span>
+                                Sábado de Eventos
+                            </span>
+                            <span class="inline-flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-white border border-neutral-300"></span>
+                                Disponible (Dom–Vie)
+                            </span>
+                            <span class="inline-flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-nahum-plum"></span>
+                                Horarios parciales libres
+                            </span>
+                            <span class="inline-flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-black"></span>
+                                Tu fecha elegida
+                            </span>
+                            <span class="inline-flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-neutral-200 border border-neutral-300"></span>
+                                Fecha cerrada / ocupada
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- COLUMNA DERECHA: Detalles, Horario y Envío a WhatsApp -->
+                    <div class="lg:col-span-5 bg-neutral-50 rounded-2xl p-6 sm:p-7 border border-neutral-200/70 flex flex-col justify-between">
+                        <form id="agendaBookingForm" class="space-y-5">
+                            <!-- Fecha seleccionada -->
+                            <div class="pb-4 border-b border-neutral-200/80">
+                                <p class="text-[10px] uppercase tracking-[0.22em] text-nahum-plum mb-1">1 · Fecha seleccionada</p>
+                                <p id="agendaSelectedDateLabel" class="font-serif text-2xl text-black">
+                                    Elige un día en el calendario
+                                </p>
+                                <p id="agendaModeHint" class="text-xs text-neutral-500 mt-1"></p>
+                            </div>
+
+                            <!-- Modalidad / Cita (primero) + Dos desplegables de servicios (Eventos y Sesiones) -->
+                            <div class="space-y-4">
+                                <div id="agendaModalityWrapper">
+                                    <label for="agendaModalitySelect" class="block text-[11px] uppercase tracking-[0.18em] text-neutral-600 mb-1.5">Modalidad / Cita *</label>
+                                    <select id="agendaModalitySelect" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm bg-white focus:outline-none focus:border-black transition-colors">
+                                        <!-- Opciones de modalidad, cita y cobertura -->
+                                    </select>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="agendaEventSelect" class="block text-[11px] uppercase tracking-[0.18em] text-neutral-600 mb-1.5">Eventos</label>
+                                        <select id="agendaEventSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm bg-white focus:outline-none focus:border-black transition-colors">
+                                            <!-- Opciones de eventos sociales y cobertura -->
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="agendaSessionSelect" class="block text-[11px] uppercase tracking-[0.18em] text-neutral-600 mb-1.5">Sesiones</label>
+                                        <select id="agendaSessionSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm bg-white focus:outline-none focus:border-black transition-colors">
+                                            <!-- Opciones de sesiones de estudio, exterior y comercial -->
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Selector opcional de horario (oculto en Eventos; opcional en Sesiones y Citas) -->
+                            <div id="agendaTimeSection" class="hidden">
+                                <div class="flex items-center justify-between gap-2 mb-1">
+                                    <label class="block text-[11px] uppercase tracking-[0.18em] text-neutral-600">2 · Horario tentativo (opcional)</label>
+                                    <span id="agendaSelectedTimeBadge" class="text-[11px] text-nahum-plum font-medium text-right"></span>
+                                </div>
+                                <p id="agendaTimeSlotsHint" class="text-[11px] text-neutral-500 mb-2"></p>
+                                <div id="agendaTimeSlots" class="space-y-3 max-h-52 overflow-y-auto pr-1">
+                                    <!-- Bloques de horarios generados dinámicamente -->
+                                </div>
+                            </div>
+
+                            <!-- Datos del cliente -->
+                            <div class="space-y-3.5 pt-2 border-t border-neutral-200/80">
+                                <div>
+                                    <label id="agendaNameLabel" for="agendaClientName" class="block text-[11px] uppercase tracking-[0.18em] text-neutral-600 mb-1.5">2 · Tu Nombre *</label>
+                                    <input type="text" id="agendaClientName" required placeholder="Ej. Sofía Hernández"
+                                           class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm bg-white focus:outline-none focus:border-black transition-colors">
+                                </div>
+                                <div>
+                                    <label for="agendaClientNotes" class="block text-[11px] uppercase tracking-[0.18em] text-neutral-600 mb-1.5">Lugar / Detalles (opcional)</label>
+                                    <input type="text" id="agendaClientNotes" placeholder="Ej. Salón, exterior, ciudad o paquete de interés"
+                                           class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm bg-white focus:outline-none focus:border-black transition-colors">
+                                </div>
+                            </div>
+
+                            <!-- Mensaje de estado -->
+                            <div id="agendaFeedback" class="hidden text-xs px-4 py-3 rounded-xl bg-nahum-mint/60 text-black"></div>
+
+                            <!-- Botón de envío directo a WhatsApp -->
+                            <button type="submit"
+                                    class="w-full py-4 px-6 bg-black text-white text-xs uppercase tracking-[0.22em] rounded-full hover:bg-nahum-plum transition-colors duration-300 flex items-center justify-center gap-2.5">
+                                <span>Solicitar Fecha por WhatsApp</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            </button>
+                        </form>
+
+                        <!-- Acceso discreto al panel de control de fechas cerradas (solo fotógrafo) -->
+                        <div class="mt-5 pt-4 border-t border-neutral-200/70 flex items-center justify-between text-[11px] text-neutral-400">
+                            <span>Confirmación sujeta a anticipo</span>
+                            <button id="openAgendaAdminBtn" type="button"
+                                    class="inline-flex items-center gap-1 text-neutral-400 hover:text-black transition-colors">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                                <span>Control de agenda</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACTO & RESERVA RÁPIDA ==================== -->
+    <section id="contacto" class="py-24 sm:py-32 bg-neutral-50 border-t border-neutral-200/70">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <p class="font-script text-3xl text-nahum-crimson mb-1">Hablemos de tu proyecto</p>
+                <h2 class="font-serif text-4xl sm:text-5xl text-black tracking-tight mb-4">Contacto &amp; Reserva Rápida</h2>
+                <p class="text-neutral-600 text-sm sm:text-base leading-relaxed">
+                    Completa estos datos y te enviaremos directamente a nuestro WhatsApp con tu solicitud lista para verificar disponibilidad y enviarte paquetes.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-neutral-200/80 shadow-sm p-6 sm:p-10 lg:p-12">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                    <!-- Formulario que arma el mensaje de WhatsApp -->
+                    <form id="whatsappForm" class="lg:col-span-7 space-y-5">
+                        <div>
+                            <label for="clientName" class="block text-xs uppercase tracking-[0.18em] text-neutral-600 mb-2">Tu Nombre *</label>
+                            <input type="text" id="clientName" required placeholder="Ej. Mariana López"
+                                   class="w-full px-4 py-3 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:border-black transition-colors">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="sessionType" class="block text-xs uppercase tracking-[0.18em] text-neutral-600 mb-2">Tipo de Sesión / Evento *</label>
+                                <select id="sessionType" required
+                                        class="w-full px-4 py-3 rounded-xl border border-neutral-300 text-sm bg-white focus:outline-none focus:border-black transition-colors">
+                                    <optgroup label="Bodas &amp; Parejas">
+                                        <option value="Cobertura de Boda">Cobertura de Boda (Foto / Video)</option>
+                                        <option value="Sesión de Boda">Sesión de Boda</option>
+                                        <option value="Save the Date / Compromiso">Save the Date / Compromiso</option>
+                                        <option value="Trash the Dress">Trash the Dress</option>
+                                    </optgroup>
+                                    <optgroup label="XV Años &amp; Eventos Sociales">
+                                        <option value="Cobertura de XV Años">Cobertura de XV Años (Foto / Video)</option>
+                                        <option value="Sesión de XV Años">Sesión de XV Años</option>
+                                        <option value="Comuniones, Bautizos y Fiestas">Comuniones, Bautizos y Fiestas</option>
+                                        <option value="Graduaciones y Retratos Escolares">Graduaciones y Retratos Escolares</option>
+                                    </optgroup>
+                                    <optgroup label="Sesiones de Estudio &amp; Retrato">
+                                        <option value="Sesión de Retrato Editorial / Individual">Sesión de Retrato Editorial / Individual</option>
+                                        <option value="Sesión Beauty">Sesión Beauty</option>
+                                        <option value="Sesión Boudoir">Sesión Boudoir</option>
+                                        <option value="Fotografía en Blanco y Negro">Fotografía en Blanco y Negro</option>
+                                        <option value="Embarazo / Maternidad">Embarazo / Maternidad</option>
+                                        <option value="Recién Nacido (Newborn)">Recién Nacido (Newborn)</option>
+                                        <option value="Fotografía Infantil">Fotografía Infantil</option>
+                                        <option value="Sesión Familiar / Grupos">Sesión Familiar / Grupos</option>
+                                    </optgroup>
+                                    <optgroup label="Comercial, Video &amp; Acabados">
+                                        <option value="Fotografía Comercial / Producto">Fotografía Comercial / Producto</option>
+                                        <option value="Retrato Corporativo / Marca Personal">Retrato Corporativo / Marca Personal</option>
+                                        <option value="Servicio de Video">Servicio de Video</option>
+                                        <option value="Álbumes, Ampliaciones y Marcos">Álbumes, Ampliaciones y Marcos</option>
+                                    </optgroup>
+                                    <optgroup label="Citas de Atención">
+                                        <option value="Cita Presencial en Estudio">Cita Presencial en Estudio</option>
+                                        <option value="Cita Virtual (Videollamada)">Cita Virtual (Videollamada)</option>
+                                    </optgroup>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="eventDate" class="block text-xs uppercase tracking-[0.18em] text-neutral-600 mb-2">Fecha Tentativa</label>
+                                <input type="date" id="eventDate"
+                                       class="w-full px-4 py-3 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:border-black transition-colors">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="clientMessage" class="block text-xs uppercase tracking-[0.18em] text-neutral-600 mb-2">Detalles adicionales (opcional)</label>
+                            <textarea id="clientMessage" rows="3" placeholder="Ciudad, lugar del evento o idea que tienes en mente..."
+                                      class="w-full px-4 py-3 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:border-black transition-colors resize-none"></textarea>
+                        </div>
+
+                        <!-- Aviso de estado -->
+                        <div id="formFeedback" class="hidden text-xs px-4 py-3 rounded-xl bg-nahum-mint/60 text-black"></div>
+
+                        <button type="submit" class="w-full py-4 px-6 bg-black text-white text-xs uppercase tracking-[0.22em] rounded-full hover:bg-nahum-plum transition-colors duration-300 flex items-center justify-center gap-2.5">
+                            <span>Enviar Solicitud por WhatsApp</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        </button>
+                    </form>
+
+                    <!-- Información de contacto directo -->
+                    <div class="lg:col-span-5 flex flex-col justify-between bg-neutral-50 rounded-2xl p-6 sm:p-8 border border-neutral-200/70 space-y-6">
+                        <div class="space-y-5">
+                            <div>
+                                <p class="text-[11px] uppercase tracking-[0.22em] text-nahum-plum mb-1">WhatsApp &amp; Teléfono</p>
+                                <a href="https://wa.me/527717208622" target="_blank" rel="noopener noreferrer" class="font-serif text-2xl text-black hover:text-nahum-plum transition-colors">
+                                    771 720 8622
+                                </a>
+                            </div>
+                            <div>
+                                <p class="text-[11px] uppercase tracking-[0.22em] text-nahum-plum mb-1">Estudio</p>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Nahum+Photography+Av.+Ley+Agraria+Santa+Matilde+Hidalgo&query_place_id=ChIJ72Rfs0qZ0YURys4ni8nEpuo"
+                                   target="_blank" rel="noopener noreferrer"
+                                   class="group inline-block text-sm text-neutral-700 hover:text-nahum-plum leading-relaxed transition-colors">
+                                    Av. Ley Agraria, Linda Vista,<br>
+                                    43845 Santa Matilde, Hidalgo, México.
+                                    <span class="mt-1.5 inline-flex items-center gap-1 text-[11px] uppercase tracking-[0.16em] text-nahum-plum group-hover:underline">
+                                        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                        Abrir ubicación en Google Maps
+                                    </span>
+                                </a>
+                            </div>
+                            <div>
+                                <p class="text-[11px] uppercase tracking-[0.22em] text-nahum-plum mb-1">Horario</p>
+                                <p class="text-sm text-neutral-700">
+                                    Domingo a Viernes · 11:00 AM – 8:00 PM<br>
+                                    <span class="text-xs text-neutral-500">Citas presenciales y en línea</span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="pt-5 border-t border-neutral-200">
+                            <p class="text-[11px] uppercase tracking-[0.22em] text-neutral-500 mb-3">Síguenos</p>
+                            <div class="flex flex-wrap gap-3 text-xs uppercase tracking-[0.16em]">
+                                <a href="https://www.instagram.com/nahum_photo/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full bg-white border border-neutral-200 hover:border-black transition-colors">Instagram</a>
+                                <a href="https://www.facebook.com/nahum.photo" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full bg-white border border-neutral-200 hover:border-black transition-colors">Facebook</a>
+                                <a href="https://www.tiktok.com/@nahumphotography" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full bg-white border border-neutral-200 hover:border-black transition-colors">TikTok</a>
+                                <a href="https://youtube.com/@nahum1550" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full bg-white border border-neutral-200 hover:border-black transition-colors">YouTube</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER OSCURO ELEGANTE ==================== -->
+    <footer class="bg-black text-white py-16 px-4 sm:px-6 lg:px-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-white/15">
+                <!-- Logo invertido (blanco sobre fondo negro) -->
+                <div class="flex flex-col items-center md:items-start">
+                    <a href="#inicio" class="inline-block mb-4">
+                        <img src="logo.png"
+                             alt="Nahum Photography"
+                             onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                             class="h-11 w-auto object-contain invert">
+                        <span class="hidden flex-col items-start leading-none">
+                            <span class="font-serif text-3xl tracking-tight text-white">Nahúm</span>
+                            <span class="text-[9px] uppercase tracking-[0.38em] text-neutral-400 mt-0.5">Photography</span>
+                        </span>
+                    </a>
+                    <p class="text-xs text-neutral-400 text-center md:text-left leading-relaxed max-w-xs">
+                        Estudio fotográfico editorial en Santa Matilde, Hidalgo. Cobertura en Hidalgo, CDMX, Puebla, Querétaro y Morelos.
+                    </p>
+                </div>
+
+                <!-- Enlaces rápidos -->
+                <div class="flex flex-col items-center md:items-start">
+                    <h4 class="text-xs uppercase tracking-[0.22em] text-nahum-mint mb-4">Navegación</h4>
+                    <div class="flex flex-wrap justify-center md:justify-start gap-x-6 gap-y-2 text-xs uppercase tracking-[0.18em] text-neutral-300">
+                        <a href="#inicio" class="hover:text-white transition-colors">Inicio</a>
+                        <a href="#portafolio" class="hover:text-white transition-colors">Portafolio</a>
+                        <a href="#video" class="hover:text-white transition-colors">Video</a>
+                        <a href="#servicios" class="hover:text-white transition-colors">Servicios</a>
+                        <a href="#estudio" class="hover:text-white transition-colors">Estudio</a>
+                        <a href="#agenda" class="hover:text-white transition-colors">Agenda</a>
+                        <a href="#contacto" class="hover:text-white transition-colors">Contacto</a>
+                    </div>
+                </div>
+
+                <!-- Dirección y contacto -->
+                <div class="flex flex-col items-center md:items-end text-center md:text-right">
+                    <h4 class="text-xs uppercase tracking-[0.22em] text-nahum-mint mb-4">Estudio &amp; Contacto</h4>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Nahum+Photography+Av.+Ley+Agraria+Santa+Matilde+Hidalgo&query_place_id=ChIJ72Rfs0qZ0YURys4ni8nEpuo"
+                       target="_blank" rel="noopener noreferrer"
+                       class="text-xs text-neutral-300 hover:text-nahum-mint leading-relaxed transition-colors inline-flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5 shrink-0 text-nahum-mint" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        <span>Av. Ley Agraria, Linda Vista, 43845 Santa Matilde, Hidalgo, México.</span>
+                    </a>
+                    <a href="tel:+527717208622" class="text-sm text-white hover:text-nahum-mint transition-colors mt-2">
+                        Tel. 771 720 8622
+                    </a>
+                    <p class="text-xs text-neutral-400 mt-1">Dom a Vie: 11:00 AM – 8:00 PM</p>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <!-- Redes Sociales -->
+                <div class="flex flex-wrap items-center justify-center gap-6 text-xs uppercase tracking-[0.2em] text-neutral-400">
+                    <a href="https://www.facebook.com/nahum.photo" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Facebook</a>
+                    <a href="https://www.instagram.com/nahum_photo/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Instagram</a>
+                    <a href="https://youtube.com/@nahum1550" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">YouTube</a>
+                    <a href="https://www.tiktok.com/@nahumphotography" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">TikTok</a>
+                </div>
+
+                <!-- Derechos -->
+                <p class="text-xs text-neutral-500 text-center sm:text-right">
+                    &copy; <span id="currentYear"></span> Nahum Photography. Todos los derechos reservados.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== BOTÓN FLOTANTE DISCRETO DE WHATSAPP ==================== -->
+    <a href="https://wa.me/527717208622" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp"
+       class="fixed bottom-6 right-6 z-30 w-13 h-13 p-3.5 rounded-full bg-black text-white shadow-lg hover:bg-nahum-plum hover:scale-105 transition-all duration-300 flex items-center justify-center">
+        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.141 5.266-1.375c1.469.797 3.109 1.219 4.766 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.906-.125-.453-.141-1.031-.344-1.766-.672-3.094-1.344-5.109-4.469-5.266-4.672-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.312.625-.391.828-.391.203 0 .406.016.594.016.188 0 .438-.078.688.531.25.609.859 2.109.938 2.266.078.156.125.344.016.547-.109.203-.156.344-.312.516-.156.172-.328.391-.469.531-.156.156-.328.328-.141.641.188.312.828 1.375 1.781 2.219 1.219 1.094 2.25 1.438 2.562 1.594.312.156.5.125.688-.078.188-.203.797-.938 1.016-1.266.219-.328.422-.266.719-.156.297.109 1.875.891 2.203 1.047.328.156.547.234.625.375.078.141.078.812-.172 1.516z"/>
+        </svg>
+    </a>
+
+    <!-- ==================== MODAL ÁREA DE CLIENTES (VISTA PREVIA MÓDULO 2) ==================== -->
+    <div id="clientModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-8 relative shadow-2xl border border-neutral-200">
+            <button id="closeClientModalBtn" type="button" aria-label="Cerrar modal" class="absolute top-5 right-5 p-2 text-neutral-400 hover:text-black transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+
+            <span class="inline-block px-3 py-1 rounded-full bg-nahum-mint/70 text-[10px] uppercase tracking-[0.2em] text-black mb-4">
+                Próximamente · Módulo 2
+            </span>
+            <h3 class="font-serif text-3xl text-black mb-2">Área de Clientes</h3>
+            <p class="text-sm text-neutral-600 leading-relaxed mb-6">
+                Aquí podrás ingresar con el código privado de tu galería para revisar tus fotografías, seleccionar tus favoritas y descargar tu entrega en alta resolución.
+            </p>
+
+            <form id="clientPreviewForm" class="space-y-4">
+                <div>
+                    <label for="galleryCode" class="block text-xs uppercase tracking-[0.18em] text-neutral-500 mb-2">Código de Galería</label>
+                    <input type="text" id="galleryCode" placeholder="Ej. BODA-2026-NAHUM"
+                           class="w-full px-4 py-3 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:border-black">
+                </div>
+                <div id="clientModalNotice" class="hidden text-xs p-3.5 rounded-xl bg-neutral-100 text-neutral-800">
+                    El módulo de selección de fotografías está en desarrollo (Fase 2). Mientras tanto, solicita el enlace de tu galería directamente por WhatsApp.
+                </div>
+                <button type="submit" class="w-full py-3.5 bg-black text-white text-xs uppercase tracking-[0.2em] rounded-full hover:bg-nahum-plum transition-colors">
+                    Ingresar a mi Galería
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== VISOR LIGHTBOX DEL PORTAFOLIO ==================== -->
+    <div id="lightbox" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-sm flex-col items-center justify-center p-4 sm:p-8">
+        <!-- Contador superior izquierdo -->
+        <div id="lightboxCounter" class="absolute top-6 left-6 sm:top-8 sm:left-8 text-xs uppercase tracking-[0.22em] text-white/75"></div>
+
+        <!-- Botón Cerrar -->
+        <button id="lightboxClose" type="button" aria-label="Cerrar visor" class="absolute top-5 right-5 sm:top-8 sm:right-8 p-2.5 rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+
+        <!-- Botón Anterior -->
+        <button id="lightboxPrev" type="button" aria-label="Foto anterior" class="absolute left-3 sm:left-8 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+
+        <!-- Imagen y pie de foto -->
+        <div class="max-w-5xl max-h-[82vh] flex flex-col items-center justify-center">
+            <img id="lightboxImg" src="" alt="" class="max-h-[75vh] max-w-full object-contain rounded-lg shadow-2xl">
+            <div class="mt-4 text-center">
+                <p id="lightboxTitle" class="font-serif text-xl text-white"></p>
+                <p id="lightboxCategory" class="text-xs uppercase tracking-[0.22em] text-nahum-mint mt-1"></p>
+            </div>
+        </div>
+
+        <!-- Botón Siguiente -->
+        <button id="lightboxNext" type="button" aria-label="Siguiente foto" class="absolute right-3 sm:right-8 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7"/></svg>
+        </button>
+    </div>
+
+    <!-- ==================== MODAL REPRODUCTOR DE VIDEO (YOUTUBE) ==================== -->
+    <div id="videoModal" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-sm flex-col items-center justify-center p-4 sm:p-8">
+        <button id="videoModalClose" type="button" aria-label="Cerrar video" class="absolute top-5 right-5 sm:top-8 sm:right-8 p-2.5 rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+
+        <div class="w-full max-w-4xl">
+            <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-neutral-900 shadow-2xl border border-white/10">
+                <iframe id="videoIframe"
+                        src=""
+                        title="Reproductor de video Nahum Photography"
+                        class="w-full h-full"
+                        frameborder="0"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen>
+                </iframe>
+
+                <!-- Respaldo elegante cuando el sitio se abre directo desde disco local (file://) -->
+                <div id="videoLocalFallback" class="hidden absolute inset-0 flex-col items-center justify-center text-center p-6 sm:p-10 bg-neutral-950/95">
+                    <img id="videoFallbackThumb" src="" alt="" class="absolute inset-0 w-full h-full object-cover opacity-25 pointer-events-none">
+                    <div class="relative z-10 max-w-md space-y-4">
+                        <span class="inline-block px-3 py-1 rounded-full bg-nahum-mint/20 border border-nahum-mint/40 text-[10px] uppercase tracking-[0.22em] text-nahum-mint">
+                            Modo Archivo Local
+                        </span>
+                        <p class="font-serif text-2xl sm:text-3xl text-white">Reproducción lista en servidor web</p>
+                        <p class="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+                            YouTube bloquea el reproductor incrustado al abrir el archivo directo desde tu disco (<code class="text-nahum-mint">file://</code>). Al subirlo a <strong>Netlify</strong> o abrirlo con <strong>Live Server</strong> en VS Code se reproducirá aquí automáticamente.
+                        </p>
+                        <a id="videoFallbackLink" href="#" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-black text-xs uppercase tracking-[0.2em] hover:bg-nahum-mint transition-colors">
+                            <span>Ver video en YouTube</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div>
+                    <p id="videoModalCategory" class="text-[11px] uppercase tracking-[0.22em] text-nahum-mint"></p>
+                    <h3 id="videoModalTitle" class="font-serif text-xl sm:text-2xl text-white mt-0.5"></h3>
+                </div>
+                <a id="videoModalExternal" href="#" target="_blank" rel="noopener noreferrer"
+                   class="text-xs uppercase tracking-[0.18em] text-neutral-300 hover:text-white underline underline-offset-4 self-start sm:self-auto">
+                    Abrir directamente en YouTube
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL CONTROL DE AGENDA (SOLO FOTÓGRAFO) ==================== -->
+    <div id="agendaAdminModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-neutral-200 overflow-hidden">
+            <!-- Encabezado del Modal -->
+            <div class="px-6 sm:px-8 py-5 border-b border-neutral-200/80 flex items-center justify-between gap-4">
+                <div>
+                    <p class="text-[10px] uppercase tracking-[0.22em] text-nahum-plum">Uso Interno · Nahum Photography</p>
+                    <h3 class="font-serif text-2xl sm:text-3xl text-black">Control de Fechas Cerradas</h3>
+                </div>
+                <button id="closeAgendaAdminBtn" type="button" aria-label="Cerrar panel" class="p-2 text-neutral-400 hover:text-black transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- Paso 1: PIN de acceso del fotógrafo -->
+            <div id="agendaAdminPinStep" class="p-6 sm:p-10 max-w-sm mx-auto w-full text-center">
+                <p class="text-sm text-neutral-600 mb-5">
+                    Ingresa tu PIN de administrador para cerrar días de eventos confirmados o bloquear horarios específicos.
+                </p>
+                <form id="agendaAdminPinForm" class="space-y-4">
+                    <input type="password" id="agendaAdminPinInput" inputmode="numeric" autocomplete="off" placeholder="Ingresa tu PIN"
+                           class="w-full px-4 py-3 rounded-xl border border-neutral-300 text-center text-sm tracking-[0.3em] focus:outline-none focus:border-black">
+                    <p id="agendaAdminPinError" class="hidden text-xs text-nahum-crimson">PIN incorrecto. Inténtalo nuevamente.</p>
+                    <button type="submit" class="w-full py-3.5 rounded-full bg-black text-white text-xs uppercase tracking-[0.2em] hover:bg-nahum-plum transition-colors">
+                        Desbloquear Control
+                    </button>
+                </form>
+            </div>
+
+            <!-- Paso 2: Panel visual para bloquear/desbloquear fechas y horas -->
+            <div id="agendaAdminPanel" class="hidden flex-1 overflow-y-auto p-6 sm:p-8 space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Calendario de Administración -->
+                    <div class="lg:col-span-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <button id="adminPrevMonth" type="button" class="w-9 h-9 rounded-full border border-neutral-200 hover:border-black flex items-center justify-center">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 19l-7-7 7-7"/></svg>
+                            </button>
+                            <h4 id="adminMonthTitle" class="font-serif text-xl text-black capitalize"></h4>
+                            <button id="adminNextMonth" type="button" class="w-9 h-9 rounded-full border border-neutral-200 hover:border-black flex items-center justify-center">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 5l7 7-7 7"/></svg>
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-7 gap-1 text-center mb-1.5 text-[10px] uppercase tracking-[0.15em] text-neutral-500">
+                            <span>Dom</span><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span class="text-nahum-plum font-medium">Sáb</span>
+                        </div>
+                        <div id="adminDaysGrid" class="grid grid-cols-7 gap-1"></div>
+                        <p class="text-[11px] text-neutral-500 mt-3">
+                            Toca cualquier día para cerrarlo completo (ej. boda confirmada) o bloquear horas específicas.
+                        </p>
+                    </div>
+
+                    <!-- Editor del Día Seleccionado -->
+                    <div class="lg:col-span-6 bg-neutral-50 rounded-2xl p-5 border border-neutral-200/80 space-y-4">
+                        <div id="adminEmptySelection" class="py-10 text-center text-sm text-neutral-500">
+                            Selecciona una fecha en el calendario de la izquierda para administrar su disponibilidad.
+                        </div>
+
+                        <div id="adminDateEditor" class="hidden space-y-4">
+                            <div class="flex items-start justify-between gap-3">
+                                <div>
+                                    <p class="text-[10px] uppercase tracking-[0.2em] text-nahum-plum">Fecha seleccionada</p>
+                                    <h5 id="adminSelectedDateTitle" class="font-serif text-xl text-black"></h5>
+                                </div>
+                                <span id="adminDayStatusBadge" class="px-2.5 py-1 rounded-full text-[10px] uppercase tracking-[0.15em]"></span>
+                            </div>
+
+                            <!-- Botón para cerrar / abrir el día completo -->
+                            <button id="adminToggleFullDayBtn" type="button"
+                                    class="w-full py-3 px-4 rounded-xl text-xs uppercase tracking-[0.18em] transition-colors">
+                            </button>
+
+                            <!-- Nota privada del fotógrafo (no visible para clientes) -->
+                            <div>
+                                <label for="adminNoteInput" class="block text-[10px] uppercase tracking-[0.18em] text-neutral-500 mb-1">
+                                    Nota interna (solo para tu control · no cierra el día)
+                                </label>
+                                <div class="flex gap-2">
+                                    <input type="text" id="adminNoteInput" placeholder="Ej. Pedrito 11am-1pm / Boda Laura & Diego"
+                                           class="flex-1 px-3 py-2 rounded-xl border border-neutral-300 text-xs bg-white focus:outline-none focus:border-black">
+                                    <button id="adminSaveNoteBtn" type="button"
+                                            class="px-3.5 py-2 rounded-xl bg-black text-white text-[11px] uppercase tracking-[0.14em] hover:bg-nahum-plum transition-colors">
+                                        Guardar
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Bloqueo de horas puntuales (para sesiones o citas entre semana) -->
+                            <div id="adminHoursSection" class="pt-3 border-t border-neutral-200/80">
+                                <div class="flex items-center justify-between gap-2 mb-2">
+                                    <p class="text-[10px] uppercase tracking-[0.18em] text-neutral-500">
+                                        Bloquear solo horarios específicos (el resto del día sigue libre)
+                                    </p>
+                                    <button id="adminClearHoursBtn" type="button"
+                                            class="hidden shrink-0 text-[10px] uppercase tracking-[0.14em] text-nahum-plum hover:underline">
+                                        Liberar horas
+                                    </button>
+                                </div>
+                                <div id="adminHoursGrid" class="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto pr-1"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Estado de Guardado Permanente (Nube independiente de index.html + Respaldo local) -->
+                <div class="p-4 sm:p-5 rounded-2xl bg-neutral-50 border border-neutral-200 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span id="adminSyncDot" class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+                                <p id="adminSyncTitle" class="text-xs font-medium text-black">Guardado en este navegador (sin nube conectada)</p>
+                            </div>
+                            <p id="adminClosedSummary" class="text-xs text-neutral-600 mt-1"></p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button id="adminSyncNowBtn" type="button"
+                                    class="px-4 py-2.5 rounded-full bg-black text-white text-[11px] uppercase tracking-[0.16em] hover:bg-nahum-plum transition-colors">
+                                Guardar ahora
+                            </button>
+                            <button id="adminExportJsonBtn" type="button"
+                                    class="px-3.5 py-2.5 rounded-full border border-neutral-300 bg-white text-neutral-700 hover:border-black hover:text-black text-[11px] uppercase tracking-[0.14em] transition-colors">
+                                Descargar respaldo
+                            </button>
+                            <button id="adminImportJsonBtn" type="button"
+                                    class="px-3.5 py-2.5 rounded-full border border-neutral-300 bg-white text-neutral-700 hover:border-black hover:text-black text-[11px] uppercase tracking-[0.14em] transition-colors">
+                                Restaurar
+                            </button>
+                            <input type="file" id="adminImportJsonInput" accept=".json,application/json" class="hidden">
+                        </div>
+                    </div>
+
+                    <!-- Configuración rápida de URL de Nube (Firebase Realtime Database) -->
+                    <div class="pt-3 border-t border-neutral-200/80">
+                        <label for="adminCloudUrlInput" class="block text-[10px] uppercase tracking-[0.18em] text-neutral-500 mb-1.5">
+                            URL de base de datos en la nube (Firebase) · Independiente de index.html
+                        </label>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <input type="url" id="adminCloudUrlInput"
+                                   placeholder="https://tu-proyecto-default-rtdb.firebaseio.com"
+                                   class="flex-1 px-3 py-2 rounded-xl border border-neutral-300 text-xs bg-white focus:outline-none focus:border-black">
+                            <button id="adminSaveCloudUrlBtn" type="button"
+                                    class="shrink-0 px-4 py-2 rounded-xl bg-nahum-plum text-white text-[11px] uppercase tracking-[0.14em] hover:bg-black transition-colors">
+                                Conectar Nube
+                            </button>
+                        </div>
+                        <p class="text-[11px] text-neutral-500 mt-1.5">
+                            Al pegar esa misma URL una sola vez en <code class="text-black">cloudUrl</code> dentro de tu código, cualquier cambio que hagas aquí se verá al instante para todos tus clientes y nunca se perderá al subir fotos nuevas.
+                        </p>
+                    </div>
+                </div>
+                <p id="adminCopyFeedback" class="hidden text-xs text-center text-nahum-plum"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== LÓGICA JAVASCRIPT ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // =========================================================================
+            // CONFIGURACIÓN DEL PORTAFOLIO (Edita aquí prefijos, cantidad o carpeta)
+            // =========================================================================
+            // Ejemplo: con folder: 'img', prefix: 'boda-', ext: 'webp' y count: 26
+            // buscará automáticamente: img/boda-01.webp hasta img/boda-26.webp
+            // Si tus archivos NO llevan guion (ej. boda01.webp) quita el '-' del prefix.
+            // Si llevan espacio (ej. boda 01.webp) cambia '-' por ' '.
+            // IMPORTANTE para internet (Netlify/GitHub): mayúsculas y minúsculas deben
+            // coincidir exactamente con el nombre real del archivo (ej. 'Beauty-' vs 'beauty-').
+            const PORTFOLIO_FOLDER = 'img';
+            const ITEMS_PER_PAGE = 12; // Fotos visibles inicialmente dentro de cada categoría
+
+            const portfolioConfig = [
+                { category: 'bodas',     label: 'Bodas',             prefix: 'boda-',      count: 26, ext: 'webp' },
+                { category: 'retrato',   label: 'Retrato Editorial', prefix: 'editorial-', count: 11, ext: 'webp' },
+                { category: 'comercial', label: 'Comercial',         prefix: 'comercial-', count: 24, ext: 'webp' },
+                { category: 'infantil',  label: 'Infantil',          prefix: 'infantil-',  count: 16, ext: 'webp' },
+                { category: 'xv',        label: 'XV Años',           prefix: 'xv-',        count: 10, ext: 'webp' },
+                { category: 'beauty',    label: 'Beauty',            prefix: 'beauty-',    count: 8,  ext: 'webp' },
+                { category: 'embarazo',  label: 'Embarazo',          prefix: 'embarazo-',  count: 5,  ext: 'webp' }
+            ];
+
+            // =========================================================================
+            // CONFIGURACIÓN DE LA GALERÍA DE VIDEO (YouTube)
+            // =========================================================================
+            // Para agregar o cambiar un video solo pega el ID de 11 caracteres que sale
+            // después de "v=" en el enlace de YouTube (ej. youtube.com/watch?v=vG0GdBpVgsg)
+            const videoGallery = [
+                {
+                    youtubeId: 'vG0GdBpVgsg',
+                    category: 'Bodas',
+                    title: 'M&I · Cobertura de Boda',
+                    duration: '03:14'
+                },
+                {
+                    youtubeId: 'XbPuj-2sPGs',
+                    category: 'XV Años',
+                    title: 'Kitzia · Mis XV Años',
+                    duration: 'Película'
+                },
+                {
+                    youtubeId: 'jtiPC4vn6uU',
+                    category: 'Bodas',
+                    title: 'Boda A&F · Cobertura',
+                    duration: 'Película'
+                },
+                {
+                    youtubeId: 'JY2ndRhSArg',
+                    category: 'Detrás de Cámaras',
+                    title: 'Sesión Fotográfica · Behind the Scenes',
+                    duration: '03:27'
+                },
+                {
+                    youtubeId: 'NnE_Z8vhqxI',
+                    category: 'Estudio & Acabados',
+                    title: 'Entregables de Boda · Nahum Photography',
+                    duration: '01:08'
+                }
+            ];
+
+            // Genera todas las entradas organizadas estrictamente por categoría
+            const buildPortfolioByCategory = () => {
+                const byCategory = {};
+                portfolioConfig.forEach(cfg => {
+                    byCategory[cfg.category] = [];
+                    for (let i = 1; i <= cfg.count; i++) {
+                        const num = String(i).padStart(2, '0');
+                        byCategory[cfg.category].push({
+                            id: `${cfg.category}-${num}`,
+                            category: cfg.category,
+                            categoryLabel: cfg.label,
+                            title: `${cfg.label} · ${num}`,
+                            src: `${PORTFOLIO_FOLDER}/${cfg.prefix}${num}.${cfg.ext}`
+                        });
+                    }
+                });
+                return byCategory;
+            };
+
+            const portfolioByCategory = buildPortfolioByCategory();
+
+            // 1. Año actual en el footer
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+            // 2. Menú móvil responsive
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const menuIconOpen = document.getElementById('menuIconOpen');
+            const menuIconClose = document.getElementById('menuIconClose');
+
+            const toggleMobileMenu = () => {
+                mobileMenu.classList.toggle('hidden');
+                menuIconOpen.classList.toggle('hidden');
+                menuIconClose.classList.toggle('hidden');
+            };
+
+            mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
+                });
+            });
+
+            // 3. Slider editorial del Hero (7 diapositivas con ritmo de 4s y swipe táctil)
+            const heroSection = document.getElementById('inicio');
+            const slides = document.querySelectorAll('.hero-slide');
+            const dots = document.querySelectorAll('.slide-dot');
+            let currentSlide = 0;
+            let slideInterval = null;
+
+            const showSlide = (index) => {
+                currentSlide = (index + slides.length) % slides.length;
+                slides.forEach((slide, i) => {
+                    slide.classList.toggle('active', i === currentSlide);
+                });
+                dots.forEach((dot, i) => {
+                    if (i === currentSlide) {
+                        dot.classList.remove('w-3.5', 'bg-white/45');
+                        dot.classList.add('w-8', 'bg-white');
+                    } else {
+                        dot.classList.remove('w-8', 'bg-white');
+                        dot.classList.add('w-3.5', 'bg-white/45');
+                    }
+                });
+            };
+
+            const startSlideAutoPlay = () => {
+                clearInterval(slideInterval);
+                slideInterval = setInterval(() => showSlide(currentSlide + 1), 4000);
+            };
+
+            const stopSlideAutoPlay = () => clearInterval(slideInterval);
+
+            document.getElementById('prevSlide').addEventListener('click', () => {
+                showSlide(currentSlide - 1);
+                startSlideAutoPlay();
+            });
+            document.getElementById('nextSlide').addEventListener('click', () => {
+                showSlide(currentSlide + 1);
+                startSlideAutoPlay();
+            });
+            dots.forEach(dot => {
+                dot.addEventListener('click', () => {
+                    showSlide(Number(dot.dataset.slide));
+                    startSlideAutoPlay();
+                });
+            });
+
+            //heroSection.addEventListener('mouseenter', stopSlideAutoPlay);
+            //heroSection.addEventListener('mouseleave', startSlideAutoPlay);
+
+            // Soporte táctil (swipe) para móvil en el slider
+            let touchStartX = 0;
+            heroSection.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+            heroSection.addEventListener('touchend', (e) => {
+                const diff = touchStartX - e.changedTouches[0].screenX;
+                if (Math.abs(diff) > 50) {
+                    showSlide(diff > 0 ? currentSlide + 1 : currentSlide - 1);
+                    startSlideAutoPlay();
+                }
+            }, { passive: true });
+
+            startSlideAutoPlay();
+
+            // 4. Renderizado del Portafolio por Categoría (sin "Todas" + Barra Sticky)
+            const portfolioSection = document.getElementById('portafolio');
+            const portfolioFiltersContainer = document.getElementById('portfolioFilters');
+            const portfolioGrid = document.getElementById('portfolioGrid');
+            const portfolioCountText = document.getElementById('portfolioCountText');
+            const loadMoreBtn = document.getElementById('loadMoreBtn');
+            const showAllBtn = document.getElementById('showAllBtn');
+            const scrollPortfolioTopBtn = document.getElementById('scrollPortfolioTopBtn');
+            const backToCategoriesBtn = document.getElementById('backToCategoriesBtn');
+
+            let activeFilter = portfolioConfig[0].category; // Inicia directamente en "Bodas"
+            let filteredItems = [...portfolioByCategory[activeFilter]];
+            let visibleCount = ITEMS_PER_PAGE;
+            let currentLightboxIndex = 0;
+
+            const scrollToPortfolioTop = () => {
+                const topOffset = portfolioSection.getBoundingClientRect().top + window.scrollY - 72;
+                window.scrollTo({ top: topOffset, behavior: 'smooth' });
+            };
+
+            // Construye los botones de las 7 categorías (sin botón "Todas")
+            const buildFilterButtons = () => {
+                portfolioFiltersContainer.innerHTML = '';
+                portfolioConfig.forEach(cfg => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.dataset.filter = cfg.category;
+                    btn.className = 'filter-btn shrink-0 px-3.5 sm:px-4 py-1.5 text-[11px] sm:text-xs uppercase tracking-[0.14em] rounded-full transition-all duration-300';
+                    btn.innerHTML = `${cfg.label} <span class="opacity-60 ml-1">(${cfg.count})</span>`;
+                    btn.addEventListener('click', () => selectCategory(cfg.category, true));
+                    portfolioFiltersContainer.appendChild(btn);
+                });
+            };
+
+            const updateActiveFilterStyles = () => {
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    if (btn.dataset.filter === activeFilter) {
+                        btn.classList.remove('bg-neutral-100', 'text-neutral-700', 'hover:bg-nahum-mint', 'hover:text-black');
+                        btn.classList.add('bg-black', 'text-white');
+                    } else {
+                        btn.classList.remove('bg-black', 'text-white');
+                        btn.classList.add('bg-neutral-100', 'text-neutral-700', 'hover:bg-nahum-mint', 'hover:text-black');
+                    }
+                });
+            };
+
+            const renderPortfolioGrid = () => {
+                const itemsToRender = filteredItems.slice(0, visibleCount);
+                const currentCfg = portfolioConfig.find(c => c.category === activeFilter);
+                portfolioGrid.innerHTML = '';
+
+                itemsToRender.forEach((item, index) => {
+                    const card = document.createElement('button');
+                    card.type = 'button';
+                    card.className = 'portfolio-card group relative block w-full break-inside-avoid overflow-hidden rounded-2xl bg-neutral-100 text-left focus:outline-none';
+                    card.innerHTML = `
+                        <img src="${item.src}"
+                             onerror="this.src='https://placehold.co/800x1000/e5e5e5/000000?text=${encodeURIComponent(item.src)}'"
+                             alt="${item.title} - Nahum Photography"
+                             loading="lazy"
+                             decoding="async"
+                             class="portfolio-img w-full h-auto block">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5">
+                            <span class="text-[10px] uppercase tracking-[0.25em] text-nahum-mint">${item.categoryLabel}</span>
+                            <h3 class="font-serif text-xl text-white mt-0.5">${item.title}</h3>
+                        </div>
+                    `;
+                    card.addEventListener('click', () => openLightbox(index));
+                    portfolioGrid.appendChild(card);
+                });
+
+                // Actualiza contador y botones de la categoría activa
+                const shown = itemsToRender.length;
+                const total = filteredItems.length;
+                portfolioCountText.textContent = `${currentCfg ? currentCfg.label : ''} · Mostrando ${shown} de ${total} fotografías`;
+
+                if (shown < total) {
+                    loadMoreBtn.classList.remove('hidden');
+                    showAllBtn.classList.remove('hidden');
+                } else {
+                    loadMoreBtn.classList.add('hidden');
+                    showAllBtn.classList.add('hidden');
+                }
+            };
+
+            const selectCategory = (filterKey, shouldScroll = false) => {
+                if (!portfolioByCategory[filterKey]) return;
+                activeFilter = filterKey;
+                filteredItems = [...portfolioByCategory[filterKey]];
+                visibleCount = ITEMS_PER_PAGE;
+                updateActiveFilterStyles();
+                renderPortfolioGrid();
+
+                // Si el usuario estaba abajo en la galería, sube suavemente al inicio de la nueva categoría
+                if (shouldScroll) {
+                    const rect = portfolioSection.getBoundingClientRect();
+                    if (rect.top < 0) {
+                        scrollToPortfolioTop();
+                    }
+                }
+            };
+
+            loadMoreBtn.addEventListener('click', () => {
+                visibleCount += ITEMS_PER_PAGE;
+                renderPortfolioGrid();
+            });
+
+            showAllBtn.addEventListener('click', () => {
+                visibleCount = filteredItems.length;
+                renderPortfolioGrid();
+            });
+
+            scrollPortfolioTopBtn.addEventListener('click', scrollToPortfolioTop);
+            backToCategoriesBtn.addEventListener('click', scrollToPortfolioTop);
+
+            // Conecta los botones del Hero para filtrar el portafolio automáticamente
+            document.querySelectorAll('.hero-filter-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    const targetFilter = link.dataset.heroFilter;
+                    if (targetFilter) selectCategory(targetFilter, false);
+                });
+            });
+
+            buildFilterButtons();
+            selectCategory(portfolioConfig[0].category, false);
+
+            // 4B. Galería de Video (YouTube con tarjetas blancas, carga ligera y reproductor modal)
+            const videoGrid = document.getElementById('videoGrid');
+            const videoModal = document.getElementById('videoModal');
+            const videoIframe = document.getElementById('videoIframe');
+            const videoLocalFallback = document.getElementById('videoLocalFallback');
+            const videoFallbackThumb = document.getElementById('videoFallbackThumb');
+            const videoFallbackLink = document.getElementById('videoFallbackLink');
+            const videoModalTitle = document.getElementById('videoModalTitle');
+            const videoModalCategory = document.getElementById('videoModalCategory');
+            const videoModalExternal = document.getElementById('videoModalExternal');
+
+            const openVideoModal = (video) => {
+                const watchUrl = `https://www.youtube.com/watch?v=${video.youtubeId}`;
+                const isLocalFile = window.location.protocol === 'file:';
+
+                videoModalTitle.textContent = video.title;
+                videoModalCategory.textContent = video.category;
+                videoModalExternal.href = watchUrl;
+
+                if (isLocalFile) {
+                    // Evita el Error 153 de YouTube al probar desde disco local (file://)
+                    videoIframe.src = '';
+                    videoIframe.classList.add('hidden');
+                    videoFallbackThumb.src = `https://i.ytimg.com/vi/${video.youtubeId}/hqdefault.jpg`;
+                    videoFallbackLink.href = watchUrl;
+                    videoLocalFallback.classList.remove('hidden');
+                    videoLocalFallback.classList.add('flex');
+                } else {
+                    // Reproducción incrustada en Netlify, dominio propio o Live Server (http/https)
+                    videoLocalFallback.classList.add('hidden');
+                    videoLocalFallback.classList.remove('flex');
+                    videoIframe.classList.remove('hidden');
+                    videoIframe.src = `https://www.youtube.com/embed/${video.youtubeId}?autoplay=1&rel=0&modestbranding=1`;
+                }
+
+                videoModal.classList.remove('hidden');
+                videoModal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            };
+
+            const closeVideoModal = () => {
+                videoIframe.src = ''; // Detiene el audio y video inmediatamente
+                videoLocalFallback.classList.add('hidden');
+                videoLocalFallback.classList.remove('flex');
+                videoModal.classList.add('hidden');
+                videoModal.classList.remove('flex');
+                document.body.style.overflow = '';
+            };
+
+            const renderVideoGallery = () => {
+                videoGrid.innerHTML = '';
+                videoGallery.forEach(video => {
+                    const card = document.createElement('button');
+                    card.type = 'button';
+                    card.className = 'group relative text-left rounded-2xl overflow-hidden bg-white border border-neutral-200 hover:border-black shadow-sm hover:shadow-md transition-all duration-300 focus:outline-none';
+                    card.innerHTML = `
+                        <div class="relative aspect-video w-full overflow-hidden bg-neutral-100">
+                            <img src="https://i.ytimg.com/vi/${video.youtubeId}/hqdefault.jpg"
+                                 onerror="this.src='https://placehold.co/800x450/171717/ffffff?text=Video+Nahum+Photography'"
+                                 alt="${video.title}"
+                                 loading="lazy"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent"></div>
+                            <!-- Botón central de Play -->
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <span class="w-14 h-14 rounded-full bg-white/95 group-hover:bg-nahum-mint text-black flex items-center justify-center shadow-xl group-hover:scale-110 transition-all duration-300">
+                                    <svg class="w-6 h-6 ml-0.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                </span>
+                            </div>
+                            <!-- Duración -->
+                            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-sm text-[10px] uppercase tracking-[0.15em] text-white/90">
+                                ${video.duration}
+                            </span>
+                        </div>
+                        <div class="p-5">
+                            <p class="text-[10px] uppercase tracking-[0.22em] text-nahum-plum">${video.category}</p>
+                            <h3 class="font-serif text-xl text-black mt-1 group-hover:text-nahum-plum transition-colors">${video.title}</h3>
+                        </div>
+                    `;
+                    card.addEventListener('click', () => openVideoModal(video));
+                    videoGrid.appendChild(card);
+                });
+            };
+
+            document.getElementById('videoModalClose').addEventListener('click', closeVideoModal);
+            videoModal.addEventListener('click', (e) => {
+                if (e.target === videoModal) closeVideoModal();
+            });
+
+            renderVideoGallery();
+
+            // 5. Lightbox del Portafolio
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            const lightboxTitle = document.getElementById('lightboxTitle');
+            const lightboxCategory = document.getElementById('lightboxCategory');
+            const lightboxCounter = document.getElementById('lightboxCounter');
+
+            const updateLightboxContent = () => {
+                const item = filteredItems[currentLightboxIndex];
+                if (!item) return;
+                lightboxImg.src = item.src;
+                lightboxImg.alt = item.title;
+                lightboxTitle.textContent = item.title;
+                lightboxCategory.textContent = item.categoryLabel;
+                lightboxCounter.textContent = `${String(currentLightboxIndex + 1).padStart(2, '0')} / ${String(filteredItems.length).padStart(2, '0')}`;
+            };
+
+            const openLightbox = (index) => {
+                currentLightboxIndex = index;
+                updateLightboxContent();
+                lightbox.classList.remove('hidden');
+                lightbox.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            };
+
+            const closeLightbox = () => {
+                lightbox.classList.add('hidden');
+                lightbox.classList.remove('flex');
+                document.body.style.overflow = '';
+            };
+
+            document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+            document.getElementById('lightboxPrev').addEventListener('click', () => {
+                currentLightboxIndex = (currentLightboxIndex - 1 + filteredItems.length) % filteredItems.length;
+                updateLightboxContent();
+            });
+            document.getElementById('lightboxNext').addEventListener('click', () => {
+                currentLightboxIndex = (currentLightboxIndex + 1) % filteredItems.length;
+                updateLightboxContent();
+            });
+
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) closeLightbox();
+            });
+
+            // 6. Modal Área de Clientes (Vista previa Módulo 2)
+            const clientModal = document.getElementById('clientModal');
+            const clientModalNotice = document.getElementById('clientModalNotice');
+
+            const openClientModal = () => {
+                clientModal.classList.remove('hidden');
+                clientModal.classList.add('flex');
+                clientModalNotice.classList.add('hidden');
+                document.body.style.overflow = 'hidden';
+            };
+
+            const closeClientModal = () => {
+                clientModal.classList.add('hidden');
+                clientModal.classList.remove('flex');
+                document.body.style.overflow = '';
+            };
+
+            const openClientModalBtn = document.getElementById('openClientModalBtn');
+            const openClientModalMobileBtn = document.getElementById('openClientModalMobileBtn');
+            if (openClientModalBtn) openClientModalBtn.addEventListener('click', openClientModal);
+            if (openClientModalMobileBtn) {
+                openClientModalMobileBtn.addEventListener('click', () => {
+                    toggleMobileMenu();
+                    openClientModal();
+                });
+            }
+            document.getElementById('closeClientModalBtn').addEventListener('click', closeClientModal);
+            clientModal.addEventListener('click', (e) => {
+                if (e.target === clientModal) closeClientModal();
+            });
+
+            document.getElementById('clientPreviewForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                clientModalNotice.classList.remove('hidden');
+            });
+
+            // Atajos de teclado (Escape y flechas)
+            document.addEventListener('keydown', (e) => {
+                if (!agendaAdminModal.classList.contains('hidden')) {
+                    if (e.key === 'Escape') closeAgendaAdminModal();
+                } else if (!videoModal.classList.contains('hidden')) {
+                    if (e.key === 'Escape') closeVideoModal();
+                } else if (!lightbox.classList.contains('hidden')) {
+                    if (e.key === 'Escape') closeLightbox();
+                    if (e.key === 'ArrowLeft') {
+                        currentLightboxIndex = (currentLightboxIndex - 1 + filteredItems.length) % filteredItems.length;
+                        updateLightboxContent();
+                    }
+                    if (e.key === 'ArrowRight') {
+                        currentLightboxIndex = (currentLightboxIndex + 1) % filteredItems.length;
+                        updateLightboxContent();
+                    }
+                } else if (!clientModal.classList.contains('hidden') && e.key === 'Escape') {
+                    closeClientModal();
+                }
+            });
+
+            // 7. Formulario de Contacto & Reserva rápida hacia WhatsApp
+            const whatsappForm = document.getElementById('whatsappForm');
+            const formFeedback = document.getElementById('formFeedback');
+
+            whatsappForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('clientName').value.trim();
+                const sessionType = document.getElementById('sessionType').value;
+                const eventDate = document.getElementById('eventDate').value;
+                const message = document.getElementById('clientMessage').value.trim();
+
+                if (!name) {
+                    formFeedback.textContent = 'Por favor escribe tu nombre para continuar.';
+                    formFeedback.classList.remove('hidden');
+                    return;
+                }
+
+                let text = `Hola Nahum Photography, mi nombre es ${name}. Me gustaría cotizar: ${sessionType}.`;
+                if (eventDate) text += ` Fecha tentativa: ${eventDate}.`;
+                if (message) text += ` Detalles: ${message}`;
+
+                const waUrl = `https://wa.me/527717208622?text=${encodeURIComponent(text)}`;
+
+                formFeedback.textContent = 'Abriendo WhatsApp con tu solicitud prellenada...';
+                formFeedback.classList.remove('hidden');
+
+                window.open(waUrl, '_blank', 'noopener,noreferrer');
+            });
+
+            // =========================================================================
+            // 8. AGENDA INTERACTIVA & CONTROL DE FECHAS CERRADAS (DIRECTA A WHATSAPP)
+            // =========================================================================
+            // IMPORTANTE: Tus fechas y horas cerradas se guardan fuera de index.html
+            // (en tu base de datos gratuita de Firebase + respaldo en el navegador).
+            // Pega aquí tu URL de Firebase Realtime Database (solo se hace una vez):
+            const AGENDA_CONFIG = {
+                cloudUrl: 'https://agenda-np-f287d-default-rtdb.firebaseio.com',
+                adminPin: '0813',
+                whatsappNumber: '527717208622',
+                diasCerrados: {},
+                horariosOcupados: {},
+                notasInternas: {}
+            };
+
+            const AGENDA_STORAGE_KEY = 'nahum_agenda_data_v1';
+            const AGENDA_CLOUD_URL_KEY = 'nahum_agenda_cloud_url_v1';
+
+            const AGENDA_MONTH_NAMES = [
+                'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+                'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
+            ];
+            const AGENDA_DAY_NAMES = [
+                'Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'
+            ];
+
+            // Horarios disponibles para Sesiones y Citas (en Eventos no se muestran botones de horario)
+            const AGENDA_SESSION_SLOTS = [
+                '06:00 AM', '06:30 AM', '07:00 AM', '07:30 AM', '08:00 AM', '09:00 AM', '10:00 AM',
+                '11:00 AM', '12:00 PM', '01:00 PM', '02:00 PM', '03:00 PM', '04:00 PM',
+                '05:00 PM', '05:30 PM', '06:00 PM', '07:00 PM', '07:30 PM', '08:00 PM'
+            ];
+
+            const AGENDA_STUDIO_APPOINTMENT_SLOTS = [
+                '11:00 AM', '12:00 PM', '01:00 PM', '02:00 PM', '03:00 PM',
+                '04:00 PM', '05:00 PM', '06:00 PM', '07:00 PM', '07:30 PM', '08:00 PM'
+            ];
+
+            const ALL_MANAGEABLE_HOURS = [
+                '06:00 AM', '06:30 AM', '07:00 AM', '07:30 AM', '08:00 AM', '09:00 AM', '10:00 AM',
+                '11:00 AM', '12:00 PM', '01:00 PM', '02:00 PM', '03:00 PM', '04:00 PM',
+                '05:00 PM', '05:30 PM', '06:00 PM', '07:00 PM', '07:30 PM', '08:00 PM'
+            ];
+
+            // Catálogos unificados para los desplegables de la Agenda (Modalidad/Cita, Eventos y Sesiones)
+            const AGENDA_MODALITY_CATALOG = [
+                {
+                    label: 'Citas de Atención',
+                    items: [
+                        'Cita Presencial en Estudio (Santa Matilde)',
+                        'Cita Virtual / A Distancia (Videollamada)'
+                    ]
+                },
+                {
+                    label: 'Coberturas de Eventos',
+                    items: [
+                        'Cobertura en Hidalgo',
+                        'Cobertura Foránea (CDMX, Puebla, Querétaro, Morelos)'
+                    ]
+                },
+                {
+                    label: 'Ubicación de Sesión',
+                    items: [
+                        'Sesión en Estudio (Santa Matilde)',
+                        'Sesión en Exterior (Locación)'
+                    ]
+                }
+            ];
+
+            const AGENDA_EVENT_CATALOG = [
+                {
+                    label: 'Bodas',
+                    items: [
+                        'Cobertura de Boda (Fotografía)',
+                        'Cobertura de Boda (Fotografía y Video)',
+                        'Sesión de Boda (Novios)',
+                        'Save the Date / Sesión de Compromiso',
+                        'Trash the Dress'
+                    ]
+                },
+                {
+                    label: 'XV Años & Eventos Sociales',
+                    items: [
+                        'Cobertura de XV Años (Fotografía)',
+                        'Cobertura de XV Años (Fotografía y Video)',
+                        'Sesión de XV Años',
+                        'Comuniones, Bautizos y Fiestas',
+                        'Graduaciones y Eventos Escolares',
+                        'Servicio de Video para Evento'
+                    ]
+                },
+                {
+                    label: 'Contratos & Acabados',
+                    items: [
+                        'Firma de Contrato / Apartado de Fecha',
+                        'Álbumes Fotográficos, Ampliaciones y Marcos'
+                    ]
+                }
+            ];
+
+            const AGENDA_SESSION_CATALOG = [
+                {
+                    label: 'Retrato Individual, Beauty & Boudoir',
+                    items: [
+                        'Sesión de Retrato Individual / Editorial',
+                        'Sesión Beauty (Artística)',
+                        'Sesión Boudoir',
+                        'Fotografía en Blanco y Negro'
+                    ]
+                },
+                {
+                    label: 'Embarazo, Recién Nacido & Infantil',
+                    items: [
+                        'Sesión de Embarazo / Maternidad',
+                        'Sesión de Bebé / Recién Nacido (Newborn)',
+                        'Sesión Infantil'
+                    ]
+                },
+                {
+                    label: 'Familia, Grupos & Graduaciones',
+                    items: [
+                        'Sesión Familiar',
+                        'Sesión de Grupos',
+                        'Graduaciones y Retratos Escolares'
+                    ]
+                },
+                {
+                    label: 'Fotografía Comercial & Marcas',
+                    items: [
+                        'Fotografía de Producto & E-commerce',
+                        'Retrato Corporativo & Marca Personal',
+                        'Campañas Editoriales & Gastronomía'
+                    ]
+                },
+                {
+                    label: 'Sesiones de Boda & XV Años',
+                    items: [
+                        'Sesión de Boda',
+                        'Save the Date / Compromiso',
+                        'Trash the Dress',
+                        'Sesión de XV Años'
+                    ]
+                },
+                {
+                    label: 'Paquetes de Estudio',
+                    items: [
+                        'Mini Sesión (6 fotos editadas)',
+                        'Sesión Completa (15 fotos editadas)'
+                    ]
+                }
+            ];
+
+            const AGENDA_MODE_META = {
+                evento: {
+                    label: 'Evento Social',
+                    hint: 'Los sábados son nuestra prioridad para Bodas y XV Años. Elige tu fecha y envíanos mensaje para afinar detalles juntos.',
+                    defaultModality: 'Cobertura en Hidalgo',
+                    defaultEvent: 'Cobertura de Boda (Fotografía)',
+                    defaultSession: ''
+                },
+                sesion: {
+                    label: 'Sesión Fotográfica',
+                    hint: 'Disponible de domingo a viernes. Elige tu fecha y contáctanos rápido (los horarios son opcionales y los definimos juntos).',
+                    defaultModality: 'Sesión en Estudio (Santa Matilde)',
+                    defaultEvent: '',
+                    defaultSession: 'Sesión de Retrato Individual / Editorial'
+                },
+                cita: {
+                    label: 'Cita en Estudio / Virtual',
+                    hint: 'Atención de domingo a viernes de 11:00 AM a 8:00 PM. Elige si la deseas presencial o virtual y el servicio de tu interés.',
+                    defaultModality: 'Cita Presencial en Estudio (Santa Matilde)',
+                    defaultEvent: '',
+                    defaultSession: ''
+                }
+            };
+
+            // Utilidades de fecha seguras (sin desfases de zona horaria)
+            const formatDateKey = (year, month, day) => {
+                return `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+            };
+
+            const parseDateKey = (key) => {
+                const [y, m, d] = key.split('-').map(Number);
+                return new Date(y, m - 1, d);
+            };
+
+            const formatReadableDate = (key) => {
+                const d = parseDateKey(key);
+                return `${AGENDA_DAY_NAMES[d.getDay()]} ${d.getDate()} de ${AGENDA_MONTH_NAMES[d.getMonth()]} de ${d.getFullYear()}`;
+            };
+
+            const todayObj = new Date();
+            const todayMidnight = new Date(todayObj.getFullYear(), todayObj.getMonth(), todayObj.getDate());
+
+            // Estado de la agenda del cliente
+            let agendaMode = 'evento';
+            let agendaViewYear = todayMidnight.getFullYear();
+            let agendaViewMonth = todayMidnight.getMonth();
+            let agendaSelectedDate = null;
+            let agendaSelectedTimes = [];
+
+            // Referencias DOM de la agenda pública
+            const agendaQuickSaturdays = document.getElementById('agendaQuickSaturdays');
+            const agendaQuickSaturdaysList = document.getElementById('agendaQuickSaturdaysList');
+            const agendaMonthTitle = document.getElementById('agendaMonthTitle');
+            const agendaDaysGrid = document.getElementById('agendaDaysGrid');
+            const agendaPrevMonth = document.getElementById('agendaPrevMonth');
+            const agendaNextMonth = document.getElementById('agendaNextMonth');
+            const agendaRuleNotice = document.getElementById('agendaRuleNotice');
+            const agendaSelectedDateLabel = document.getElementById('agendaSelectedDateLabel');
+            const agendaModeHint = document.getElementById('agendaModeHint');
+            const agendaModalitySelect = document.getElementById('agendaModalitySelect');
+            const agendaEventSelect = document.getElementById('agendaEventSelect');
+            const agendaSessionSelect = document.getElementById('agendaSessionSelect');
+            const agendaTimeSection = document.getElementById('agendaTimeSection');
+            const agendaTimeSlots = document.getElementById('agendaTimeSlots');
+            const agendaTimeSlotsHint = document.getElementById('agendaTimeSlotsHint');
+            const agendaSelectedTimeBadge = document.getElementById('agendaSelectedTimeBadge');
+            const agendaNameLabel = document.getElementById('agendaNameLabel');
+            const agendaBookingForm = document.getElementById('agendaBookingForm');
+            const agendaFeedback = document.getElementById('agendaFeedback');
+
+            const isDateClosed = (key) => Boolean(AGENDA_CONFIG.diasCerrados[key]);
+            const getBlockedHoursForDate = (key) => AGENDA_CONFIG.horariosOcupados[key] || [];
+            const getAdminNoteForDate = (key) => {
+                if (AGENDA_CONFIG.notasInternas && AGENDA_CONFIG.notasInternas[key]) {
+                    return AGENDA_CONFIG.notasInternas[key];
+                }
+                if (typeof AGENDA_CONFIG.diasCerrados[key] === 'string') {
+                    return AGENDA_CONFIG.diasCerrados[key];
+                }
+                return '';
+            };
+
+            // =========================================================================
+            // MOTOR DE GUARDADO PERMANENTE (NUBE FIREBASE + RESPALDO EN NAVEGADOR)
+            // =========================================================================
+            const normalizeCloudUrl = (rawUrl) => {
+                if (!rawUrl) return '';
+                return rawUrl.trim().replace(/\/+$/, '').replace(/\/agenda\.json$/i, '');
+            };
+
+            const getActiveCloudUrl = () => {
+                const fromCode = normalizeCloudUrl(AGENDA_CONFIG.cloudUrl);
+                if (fromCode) return fromCode;
+                try {
+                    return normalizeCloudUrl(localStorage.getItem(AGENDA_CLOUD_URL_KEY) || '');
+                } catch (e) {
+                    return '';
+                }
+            };
+
+            const applyAgendaPayload = (data) => {
+                if (!data || typeof data !== 'object') return;
+                AGENDA_CONFIG.diasCerrados = (data.diasCerrados && typeof data.diasCerrados === 'object') ? { ...data.diasCerrados } : {};
+                AGENDA_CONFIG.horariosOcupados = (data.horariosOcupados && typeof data.horariosOcupados === 'object') ? { ...data.horariosOcupados } : {};
+                AGENDA_CONFIG.notasInternas = (data.notasInternas && typeof data.notasInternas === 'object') ? { ...data.notasInternas } : {};
+            };
+
+            const buildAgendaPayload = () => ({
+                diasCerrados: AGENDA_CONFIG.diasCerrados,
+                horariosOcupados: AGENDA_CONFIG.horariosOcupados,
+                notasInternas: AGENDA_CONFIG.notasInternas,
+                updatedAt: new Date().toISOString()
+            });
+
+            const saveToLocalStorage = () => {
+                try {
+                    localStorage.setItem(AGENDA_STORAGE_KEY, JSON.stringify(buildAgendaPayload()));
+                } catch (e) {
+                    // Silencioso si el navegador restringe almacenamiento local
+                }
+            };
+
+            const loadFromLocalStorage = () => {
+                try {
+                    const raw = localStorage.getItem(AGENDA_STORAGE_KEY);
+                    if (raw) applyAgendaPayload(JSON.parse(raw));
+                } catch (e) {
+                    // Continúa con valores por defecto
+                }
+            };
+
+            const updateSelectedTimeBadge = () => {
+                if (agendaSelectedTimes.length === 0) {
+                    agendaSelectedTimeBadge.textContent = '';
+                } else if (agendaSelectedTimes.length === 1) {
+                    agendaSelectedTimeBadge.textContent = agendaSelectedTimes[0];
+                } else {
+                    agendaSelectedTimeBadge.textContent = `${agendaSelectedTimes.length} horarios (${agendaSelectedTimes[0]} – ${agendaSelectedTimes[agendaSelectedTimes.length - 1]})`;
+                }
+            };
+
+            const showAgendaRuleNotice = (msg) => {
+                if (!msg) {
+                    agendaRuleNotice.classList.add('hidden');
+                    return;
+                }
+                agendaRuleNotice.textContent = msg;
+                agendaRuleNotice.classList.remove('hidden');
+            };
+
+            // Encuentra y muestra los próximos 4 sábados libres para motivar reserva de eventos
+            const renderQuickSaturdays = () => {
+                if (agendaMode !== 'evento') {
+                    agendaQuickSaturdays.classList.add('hidden');
+                    return;
+                }
+                agendaQuickSaturdays.classList.remove('hidden');
+                agendaQuickSaturdaysList.innerHTML = '';
+
+                const found = [];
+                const cursor = new Date(todayMidnight.getTime());
+                const daysUntilSat = (6 - cursor.getDay() + 7) % 7;
+                cursor.setDate(cursor.getDate() + (daysUntilSat === 0 ? 7 : daysUntilSat));
+
+                let safety = 0;
+                while (found.length < 4 && safety < 52) {
+                    const key = formatDateKey(cursor.getFullYear(), cursor.getMonth(), cursor.getDate());
+                    if (!isDateClosed(key)) {
+                        found.push({
+                            key,
+                            year: cursor.getFullYear(),
+                            month: cursor.getMonth(),
+                            label: `Sáb ${cursor.getDate()} ${AGENDA_MONTH_NAMES[cursor.getMonth()].slice(0, 3)}`
+                        });
+                    }
+                    cursor.setDate(cursor.getDate() + 7);
+                    safety++;
+                }
+
+                found.forEach(item => {
+                    const isSelected = agendaSelectedDate === item.key;
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = `px-3.5 py-1.5 rounded-full text-xs tracking-wider transition-all ${
+                        isSelected
+                            ? 'bg-black text-white'
+                            : 'bg-white border border-neutral-300 text-neutral-800 hover:border-nahum-plum hover:text-nahum-plum'
+                    }`;
+                    btn.textContent = item.label;
+                    btn.addEventListener('click', () => {
+                        agendaViewYear = item.year;
+                        agendaViewMonth = item.month;
+                        selectAgendaDate(item.key);
+                    });
+                    agendaQuickSaturdaysList.appendChild(btn);
+                });
+            };
+
+            const populateGroupedSelect = (selectEl, groups, placeholderText, defaultValue = '') => {
+                selectEl.innerHTML = '';
+                if (placeholderText) {
+                    const placeholderOpt = document.createElement('option');
+                    placeholderOpt.value = '';
+                    placeholderOpt.textContent = placeholderText;
+                    selectEl.appendChild(placeholderOpt);
+                }
+                groups.forEach(group => {
+                    const optgroup = document.createElement('optgroup');
+                    optgroup.label = group.label;
+                    group.items.forEach(item => {
+                        const opt = document.createElement('option');
+                        opt.value = item;
+                        opt.textContent = item;
+                        optgroup.appendChild(opt);
+                    });
+                    selectEl.appendChild(optgroup);
+                });
+                if (defaultValue) {
+                    selectEl.value = defaultValue;
+                }
+            };
+
+            const populateAgendaSelects = () => {
+                const meta = AGENDA_MODE_META[agendaMode];
+                agendaModeHint.textContent = meta.hint;
+
+                populateGroupedSelect(agendaModalitySelect, AGENDA_MODALITY_CATALOG, '', meta.defaultModality);
+                populateGroupedSelect(agendaEventSelect, AGENDA_EVENT_CATALOG, '— Ninguno / Seleccionar evento —', meta.defaultEvent);
+                populateGroupedSelect(agendaSessionSelect, AGENDA_SESSION_CATALOG, '— Ninguna / Seleccionar sesión —', meta.defaultSession);
+            };
+
+            const renderAgendaTimeSlots = () => {
+                agendaTimeSlots.innerHTML = '';
+
+                // En Eventos se oculta por completo la sección de botones de horario
+                if (agendaMode === 'evento') {
+                    agendaTimeSection.classList.add('hidden');
+                    agendaNameLabel.textContent = '2 · Tu Nombre *';
+                    agendaSelectedTimes = [];
+                    updateSelectedTimeBadge();
+                    return;
+                }
+
+                // En Sesiones y Citas se muestran los horarios disponibles pero son opcionales
+                agendaTimeSection.classList.remove('hidden');
+                agendaNameLabel.textContent = '3 · Tu Nombre *';
+
+                const blockedHours = agendaSelectedDate ? getBlockedHoursForDate(agendaSelectedDate) : [];
+                agendaSelectedTimes = agendaSelectedTimes.filter(t => !blockedHours.includes(t));
+                updateSelectedTimeBadge();
+
+                if (agendaMode === 'sesion') {
+                    agendaTimeSlotsHint.textContent = 'Opcional: elige una o varias horas disponibles o continúa directo a WhatsApp para definirlo juntos.';
+                } else {
+                    agendaTimeSlotsHint.textContent = 'Atención de 11:00 AM a 8:00 PM. Opcional: elige horario o contáctanos directo.';
+                }
+
+                const createSlotButton = (slotText) => {
+                    const isBusy = blockedHours.includes(slotText);
+                    const isSelected = agendaSelectedTimes.includes(slotText) && !isBusy;
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.disabled = isBusy;
+                    btn.title = isBusy ? 'Horario ya ocupado' : 'Toca para seleccionar o quitar este horario';
+                    btn.className = `px-3 py-1.5 rounded-lg text-xs transition-all border ${
+                        isBusy
+                            ? 'bg-neutral-100 border-neutral-200 text-neutral-400 line-through cursor-not-allowed'
+                            : isSelected
+                                ? 'bg-black border-black text-white'
+                                : 'bg-white border-neutral-300 text-neutral-800 hover:border-black'
+                    }`;
+                    btn.textContent = slotText;
+                    if (!isBusy) {
+                        btn.addEventListener('click', () => {
+                            const idx = agendaSelectedTimes.indexOf(slotText);
+                            if (idx >= 0) {
+                                agendaSelectedTimes.splice(idx, 1);
+                            } else {
+                                agendaSelectedTimes.push(slotText);
+                                agendaSelectedTimes.sort((a, b) => ALL_MANAGEABLE_HOURS.indexOf(a) - ALL_MANAGEABLE_HOURS.indexOf(b));
+                            }
+                            updateSelectedTimeBadge();
+                            renderAgendaTimeSlots();
+                        });
+                    }
+                    return btn;
+                };
+
+                const wrap = document.createElement('div');
+                wrap.className = 'flex flex-wrap gap-1.5';
+                const slotsList = agendaMode === 'sesion' ? AGENDA_SESSION_SLOTS : AGENDA_STUDIO_APPOINTMENT_SLOTS;
+                slotsList.forEach(slot => wrap.appendChild(createSlotButton(slot)));
+                agendaTimeSlots.appendChild(wrap);
+            };
+
+            const selectAgendaDate = (key) => {
+                const dateObj = parseDateKey(key);
+                if (dateObj < todayMidnight) return;
+
+                if (isDateClosed(key)) {
+                    showAgendaRuleNotice('Esta fecha ya se encuentra cerrada / apartada. Por favor elige otro día disponible.');
+                    return;
+                }
+
+                const dayOfWeek = dateObj.getDay();
+                const isSaturday = dayOfWeek === 6;
+
+                if ((agendaMode === 'sesion' || agendaMode === 'cita') && isSaturday) {
+                    showAgendaRuleNotice('Los sábados están reservados para eventos sociales (Bodas y XV Años). Para sesiones o citas en estudio, elige un día de domingo a viernes.');
+                    return;
+                }
+
+                const blockedHours = getBlockedHoursForDate(key);
+                const modeSlots = agendaMode === 'sesion'
+                    ? AGENDA_SESSION_SLOTS
+                    : (agendaMode === 'cita' ? AGENDA_STUDIO_APPOINTMENT_SLOTS : []);
+                if (modeSlots.length > 0 && modeSlots.every(s => blockedHours.includes(s))) {
+                    showAgendaRuleNotice('Todos los horarios de este día ya están ocupados. Por favor elige otra fecha disponible.');
+                    return;
+                }
+
+                showAgendaRuleNotice('');
+                agendaSelectedDate = key;
+                agendaSelectedDateLabel.textContent = formatReadableDate(key);
+                agendaSelectedTimes = [];
+                updateSelectedTimeBadge();
+                agendaFeedback.classList.add('hidden');
+
+                renderQuickSaturdays();
+                renderAgendaCalendar();
+                renderAgendaTimeSlots();
+            };
+
+            const renderAgendaCalendar = () => {
+                agendaMonthTitle.textContent = `${AGENDA_MONTH_NAMES[agendaViewMonth]} ${agendaViewYear}`;
+
+                const isCurrentMonth =
+                    agendaViewYear === todayMidnight.getFullYear() &&
+                    agendaViewMonth === todayMidnight.getMonth();
+                agendaPrevMonth.disabled = isCurrentMonth;
+
+                agendaDaysGrid.innerHTML = '';
+
+                const firstDayOfWeek = new Date(agendaViewYear, agendaViewMonth, 1).getDay();
+                const daysInMonth = new Date(agendaViewYear, agendaViewMonth + 1, 0).getDate();
+
+                for (let i = 0; i < firstDayOfWeek; i++) {
+                    const emptyCell = document.createElement('div');
+                    emptyCell.className = 'aspect-square';
+                    agendaDaysGrid.appendChild(emptyCell);
+                }
+
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const dateObj = new Date(agendaViewYear, agendaViewMonth, day);
+                    const key = formatDateKey(agendaViewYear, agendaViewMonth, day);
+                    const isPast = dateObj < todayMidnight;
+                    const isClosed = isDateClosed(key);
+                    const isSaturday = dateObj.getDay() === 6;
+                    const isSelected = agendaSelectedDate === key;
+                    const blockedHours = getBlockedHoursForDate(key);
+
+                    const modeSlots = agendaMode === 'sesion'
+                        ? AGENDA_SESSION_SLOTS
+                        : (agendaMode === 'cita' ? AGENDA_STUDIO_APPOINTMENT_SLOTS : []);
+                    const allModeSlotsBusy = modeSlots.length > 0 && modeSlots.every(s => blockedHours.includes(s));
+                    const isBlockedBySatRule = (agendaMode === 'sesion' || agendaMode === 'cita') && isSaturday;
+                    const hasPartialBusy = !isClosed && !allModeSlotsBusy && blockedHours.length > 0;
+
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'relative aspect-square rounded-xl flex flex-col items-center justify-center text-xs sm:text-sm transition-all duration-200 focus:outline-none';
+
+                    if (isPast) {
+                        btn.disabled = true;
+                        btn.className += ' text-neutral-300 cursor-not-allowed';
+                    } else if (isClosed || allModeSlotsBusy) {
+                        btn.className += ' bg-neutral-200/80 text-neutral-400 line-through cursor-not-allowed';
+                        btn.title = 'Fecha cerrada / ocupada';
+                    } else if (isSelected) {
+                        btn.className += ' bg-black text-white font-medium shadow-sm';
+                    } else if (isBlockedBySatRule) {
+                        btn.className += ' bg-nahum-plum/10 border border-nahum-plum/25 text-nahum-plum/60 hover:bg-nahum-plum/15';
+                        btn.title = 'Sábados reservados para eventos';
+                    } else if (isSaturday) {
+                        btn.className += ' bg-nahum-plum/15 border border-nahum-plum/60 text-black font-medium hover:bg-nahum-plum hover:text-white';
+                        btn.title = 'Sábado disponible para evento';
+                    } else {
+                        btn.className += ' bg-white border border-neutral-200 text-neutral-800 hover:border-black';
+                    }
+
+                    btn.innerHTML = `<span>${day}</span>${
+                        hasPartialBusy && !isPast && !isBlockedBySatRule
+                            ? `<span class="w-1.5 h-1.5 rounded-full mt-0.5 ${isSelected ? 'bg-nahum-mint' : 'bg-nahum-plum'}"></span>`
+                            : ''
+                    }`;
+
+                    if (!isPast) {
+                        btn.addEventListener('click', () => selectAgendaDate(key));
+                    }
+
+                    agendaDaysGrid.appendChild(btn);
+                }
+            };
+
+            const setAgendaMode = (mode) => {
+                if (!AGENDA_MODE_META[mode]) return;
+                agendaMode = mode;
+
+                document.querySelectorAll('.agenda-mode-btn').forEach(btn => {
+                    if (btn.dataset.agendaMode === agendaMode) {
+                        btn.classList.remove('bg-neutral-100', 'text-neutral-700', 'hover:bg-nahum-mint', 'hover:text-black');
+                        btn.classList.add('bg-black', 'text-white');
+                    } else {
+                        btn.classList.remove('bg-black', 'text-white');
+                        btn.classList.add('bg-neutral-100', 'text-neutral-700', 'hover:bg-nahum-mint', 'hover:text-black');
+                    }
+                });
+
+                if (agendaSelectedDate && (agendaMode === 'sesion' || agendaMode === 'cita')) {
+                    const chosenDay = parseDateKey(agendaSelectedDate).getDay();
+                    if (chosenDay === 6) {
+                        agendaSelectedDate = null;
+                        agendaSelectedDateLabel.textContent = 'Elige un día en el calendario';
+                    }
+                }
+
+                agendaSelectedTimes = [];
+                updateSelectedTimeBadge();
+                showAgendaRuleNotice('');
+                agendaFeedback.classList.add('hidden');
+
+                populateAgendaSelects();
+                renderQuickSaturdays();
+                renderAgendaCalendar();
+                renderAgendaTimeSlots();
+            };
+
+            // Navegación de meses del calendario público
+            agendaPrevMonth.addEventListener('click', () => {
+                if (agendaViewYear === todayMidnight.getFullYear() && agendaViewMonth === todayMidnight.getMonth()) return;
+                agendaViewMonth--;
+                if (agendaViewMonth < 0) {
+                    agendaViewMonth = 11;
+                    agendaViewYear--;
+                }
+                renderAgendaCalendar();
+            });
+
+            agendaNextMonth.addEventListener('click', () => {
+                agendaViewMonth++;
+                if (agendaViewMonth > 11) {
+                    agendaViewMonth = 0;
+                    agendaViewYear++;
+                }
+                renderAgendaCalendar();
+            });
+
+            // Pestañas de modo (Evento / Sesión / Cita)
+            document.querySelectorAll('.agenda-mode-btn').forEach(btn => {
+                btn.addEventListener('click', () => setAgendaMode(btn.dataset.agendaMode));
+            });
+
+            // Envío ágil de la solicitud directo a WhatsApp (sin obligar a elegir horario)
+            agendaBookingForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const modalityVal = agendaModalitySelect.value;
+                const eventVal = agendaEventSelect.value;
+                const sessionVal = agendaSessionSelect.value;
+                const clientName = document.getElementById('agendaClientName').value.trim();
+                const clientNotes = document.getElementById('agendaClientNotes').value.trim();
+
+                if (!agendaSelectedDate) {
+                    agendaFeedback.textContent = 'Por favor selecciona una fecha disponible en el calendario.';
+                    agendaFeedback.classList.remove('hidden');
+                    return;
+                }
+
+                if (!eventVal && !sessionVal) {
+                    agendaFeedback.textContent = 'Por favor selecciona al menos un servicio en Eventos o Sesiones.';
+                    agendaFeedback.classList.remove('hidden');
+                    return;
+                }
+
+                if (!clientName) {
+                    agendaFeedback.textContent = 'Por favor escribe tu nombre para enviar la solicitud.';
+                    agendaFeedback.classList.remove('hidden');
+                    return;
+                }
+
+                const lines = [
+                    `Hola Nahum Photography, solicito disponibilidad desde la Agenda Web:`,
+                    ``,
+                    `*Nombre:* ${clientName}`,
+                    `*Tipo:* ${AGENDA_MODE_META[agendaMode].label}`,
+                    `*Fecha:* ${formatReadableDate(agendaSelectedDate)}`,
+                    `*Modalidad / Cita:* ${modalityVal}`
+                ];
+
+                if (eventVal) lines.push(`*Evento:* ${eventVal}`);
+                if (sessionVal) lines.push(`*Sesión:* ${sessionVal}`);
+                if (agendaSelectedTimes.length > 0) {
+                    lines.push(`*Horario(s) tentativo(s):* ${agendaSelectedTimes.join(', ')}`);
+                } else if (agendaMode !== 'evento') {
+                    lines.push(`*Horario:* Por definir juntos`);
+                }
+                if (clientNotes) lines.push(`*Lugar / Detalles:* ${clientNotes}`);
+
+                const waUrl = `https://wa.me/${AGENDA_CONFIG.whatsappNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
+
+                agendaFeedback.textContent = 'Abriendo WhatsApp con los datos de tu fecha seleccionada...';
+                agendaFeedback.classList.remove('hidden');
+
+                window.open(waUrl, '_blank', 'noopener,noreferrer');
+            });
+
+            // =========================================================================
+            // 9. PANEL DE CONTROL DE FECHAS CERRADAS (SOLO FOTÓGRAFO · PIN 0813)
+            // =========================================================================
+            const agendaAdminModal = document.getElementById('agendaAdminModal');
+            const openAgendaAdminBtn = document.getElementById('openAgendaAdminBtn');
+            const closeAgendaAdminBtn = document.getElementById('closeAgendaAdminBtn');
+            const agendaAdminPinStep = document.getElementById('agendaAdminPinStep');
+            const agendaAdminPinForm = document.getElementById('agendaAdminPinForm');
+            const agendaAdminPinInput = document.getElementById('agendaAdminPinInput');
+            const agendaAdminPinError = document.getElementById('agendaAdminPinError');
+            const agendaAdminPanel = document.getElementById('agendaAdminPanel');
+
+            const adminPrevMonth = document.getElementById('adminPrevMonth');
+            const adminNextMonth = document.getElementById('adminNextMonth');
+            const adminMonthTitle = document.getElementById('adminMonthTitle');
+            const adminDaysGrid = document.getElementById('adminDaysGrid');
+
+            const adminEmptySelection = document.getElementById('adminEmptySelection');
+            const adminDateEditor = document.getElementById('adminDateEditor');
+            const adminSelectedDateTitle = document.getElementById('adminSelectedDateTitle');
+            const adminDayStatusBadge = document.getElementById('adminDayStatusBadge');
+            const adminToggleFullDayBtn = document.getElementById('adminToggleFullDayBtn');
+            const adminNoteInput = document.getElementById('adminNoteInput');
+            const adminSaveNoteBtn = document.getElementById('adminSaveNoteBtn');
+            const adminHoursSection = document.getElementById('adminHoursSection');
+            const adminClearHoursBtn = document.getElementById('adminClearHoursBtn');
+            const adminHoursGrid = document.getElementById('adminHoursGrid');
+            const adminClosedSummary = document.getElementById('adminClosedSummary');
+            const adminSyncDot = document.getElementById('adminSyncDot');
+            const adminSyncTitle = document.getElementById('adminSyncTitle');
+            const adminSyncNowBtn = document.getElementById('adminSyncNowBtn');
+            const adminExportJsonBtn = document.getElementById('adminExportJsonBtn');
+            const adminImportJsonBtn = document.getElementById('adminImportJsonBtn');
+            const adminImportJsonInput = document.getElementById('adminImportJsonInput');
+            const adminCloudUrlInput = document.getElementById('adminCloudUrlInput');
+            const adminSaveCloudUrlBtn = document.getElementById('adminSaveCloudUrlBtn');
+            const adminCopyFeedback = document.getElementById('adminCopyFeedback');
+
+            let adminUnlocked = false;
+            let adminViewYear = todayMidnight.getFullYear();
+            let adminViewMonth = todayMidnight.getMonth();
+            let adminSelectedDate = null;
+
+            const showAdminNotice = (msg) => {
+                adminCopyFeedback.textContent = msg;
+                adminCopyFeedback.classList.remove('hidden');
+            };
+
+            const updateSyncStatusUI = (state = 'idle', customMsg = '') => {
+                const cloudUrl = getActiveCloudUrl();
+                if (!cloudUrl) {
+                    adminSyncDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0';
+                    adminSyncTitle.textContent = customMsg || 'Guardado en este navegador (sin nube conectada aún)';
+                } else if (state === 'saving') {
+                    adminSyncDot.className = 'w-2.5 h-2.5 rounded-full bg-nahum-plum animate-pulse shrink-0';
+                    adminSyncTitle.textContent = customMsg || 'Guardando cambios en la nube...';
+                } else if (state === 'error') {
+                    adminSyncDot.className = 'w-2.5 h-2.5 rounded-full bg-nahum-crimson shrink-0';
+                    adminSyncTitle.textContent = customMsg || 'Error de conexión con la nube (respaldado localmente)';
+                } else {
+                    adminSyncDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0';
+                    adminSyncTitle.textContent = customMsg || 'Conectado a la nube · Sincronización en vivo activa';
+                }
+            };
+
+            const updateAdminSummary = () => {
+                const closedCount = Object.keys(AGENDA_CONFIG.diasCerrados).length;
+                const partialCount = Object.keys(AGENDA_CONFIG.horariosOcupados).filter(
+                    k => AGENDA_CONFIG.horariosOcupados[k] && AGENDA_CONFIG.horariosOcupados[k].length > 0
+                ).length;
+                const notesCount = Object.keys(AGENDA_CONFIG.notasInternas).length;
+
+                adminClosedSummary.textContent =
+                    `${closedCount} día(s) cerrado(s) · ${partialCount} día(s) con horarios parciales · ${notesCount} nota(s) interna(s).`;
+            };
+
+            const refreshPublicAndAdminViews = () => {
+                renderQuickSaturdays();
+                renderAgendaCalendar();
+                renderAgendaTimeSlots();
+                renderAdminCalendar();
+                if (adminSelectedDate) renderAdminDateEditor(adminSelectedDate);
+                updateAdminSummary();
+            };
+
+            // Guarda en localStorage siempre y sincroniza con Firebase si hay URL conectada
+            const persistAgendaChanges = async (customSuccessMsg = '') => {
+                saveToLocalStorage();
+                const cloudUrl = getActiveCloudUrl();
+
+                if (!cloudUrl) {
+                    updateSyncStatusUI('local');
+                    if (customSuccessMsg) showAdminNotice(customSuccessMsg);
+                    return;
+                }
+
+                updateSyncStatusUI('saving');
+                try {
+                    const response = await fetch(`${cloudUrl}/agenda.json`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(buildAgendaPayload())
+                    });
+                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                    updateSyncStatusUI('connected');
+                    showAdminNotice(customSuccessMsg || 'Cambios guardados en la nube. Todos tus clientes ya ven tu agenda actualizada.');
+                } catch (err) {
+                    updateSyncStatusUI('error');
+                    showAdminNotice('Se guardó en este navegador, pero no se pudo conectar con Firebase. Revisa la URL o las reglas de tu base de datos.');
+                }
+            };
+
+            // Carga la agenda desde Firebase (si existe URL) para que todos los clientes vean datos reales
+            const fetchAgendaFromCloud = async () => {
+                const cloudUrl = getActiveCloudUrl();
+                if (!cloudUrl) {
+                    updateSyncStatusUI('local');
+                    return;
+                }
+
+                try {
+                    const response = await fetch(`${cloudUrl}/agenda.json?t=${Date.now()}`);
+                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                    const data = await response.json();
+                    if (data && typeof data === 'object') {
+                        applyAgendaPayload(data);
+                        saveToLocalStorage();
+                        refreshPublicAndAdminViews();
+                    }
+                    updateSyncStatusUI('connected');
+                } catch (err) {
+                    updateSyncStatusUI('error');
+                }
+            };
+
+            const renderAdminDateEditor = (key) => {
+                adminEmptySelection.classList.add('hidden');
+                adminDateEditor.classList.remove('hidden');
+
+                const closed = isDateClosed(key);
+                const blockedHours = getBlockedHoursForDate(key);
+
+                adminSelectedDateTitle.textContent = formatReadableDate(key);
+                adminNoteInput.value = getAdminNoteForDate(key);
+
+                if (closed) {
+                    adminDayStatusBadge.textContent = 'Día cerrado';
+                    adminDayStatusBadge.className = 'px-2.5 py-1 rounded-full text-[10px] uppercase tracking-[0.15em] bg-nahum-crimson/15 text-nahum-crimson';
+                    adminToggleFullDayBtn.textContent = 'Abrir este día nuevamente';
+                    adminToggleFullDayBtn.className = 'w-full py-3 px-4 rounded-xl text-xs uppercase tracking-[0.18em] bg-nahum-mint text-black hover:bg-black hover:text-white transition-colors';
+                } else if (blockedHours.length > 0) {
+                    adminDayStatusBadge.textContent = `${blockedHours.length} hora(s) ocupada(s)`;
+                    adminDayStatusBadge.className = 'px-2.5 py-1 rounded-full text-[10px] uppercase tracking-[0.15em] bg-nahum-plum/15 text-nahum-plum';
+                    adminToggleFullDayBtn.textContent = 'Cerrar día completo (ej. Boda / XV)';
+                    adminToggleFullDayBtn.className = 'w-full py-3 px-4 rounded-xl text-xs uppercase tracking-[0.18em] bg-black text-white hover:bg-nahum-crimson transition-colors';
+                } else {
+                    adminDayStatusBadge.textContent = 'Disponible';
+                    adminDayStatusBadge.className = 'px-2.5 py-1 rounded-full text-[10px] uppercase tracking-[0.15em] bg-nahum-mint/60 text-black';
+                    adminToggleFullDayBtn.textContent = 'Cerrar día completo (ej. Boda / XV)';
+                    adminToggleFullDayBtn.className = 'w-full py-3 px-4 rounded-xl text-xs uppercase tracking-[0.18em] bg-black text-white hover:bg-nahum-crimson transition-colors';
+                }
+
+                // Botones de horas individuales (no cierran el día completo)
+                adminHoursGrid.innerHTML = '';
+                if (blockedHours.length > 0 && !closed) {
+                    adminClearHoursBtn.classList.remove('hidden');
+                } else {
+                    adminClearHoursBtn.classList.add('hidden');
+                }
+
+                if (closed) {
+                    adminHoursSection.classList.add('opacity-50');
+                } else {
+                    adminHoursSection.classList.remove('opacity-50');
+                }
+
+                ALL_MANAGEABLE_HOURS.forEach(hour => {
+                    const isHourBusy = blockedHours.includes(hour);
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.disabled = closed;
+                    btn.textContent = hour;
+                    btn.className = `px-2.5 py-1.5 rounded-lg text-[11px] border transition-colors ${
+                        closed
+                            ? 'bg-neutral-100 border-neutral-200 text-neutral-400 cursor-not-allowed'
+                            : isHourBusy
+                                ? 'bg-nahum-plum border-nahum-plum text-white'
+                                : 'bg-white border-neutral-300 text-neutral-700 hover:border-black'
+                    }`;
+
+                    if (!closed) {
+                        btn.addEventListener('click', () => {
+                            if (!AGENDA_CONFIG.horariosOcupados[key]) {
+                                AGENDA_CONFIG.horariosOcupados[key] = [];
+                            }
+                            const list = AGENDA_CONFIG.horariosOcupados[key];
+                            const idx = list.indexOf(hour);
+                            if (idx >= 0) {
+                                list.splice(idx, 1);
+                            } else {
+                                list.push(hour);
+                                list.sort((a, b) => ALL_MANAGEABLE_HOURS.indexOf(a) - ALL_MANAGEABLE_HOURS.indexOf(b));
+                            }
+                            if (list.length === 0) {
+                                delete AGENDA_CONFIG.horariosOcupados[key];
+                            }
+                            refreshPublicAndAdminViews();
+                            persistAgendaChanges('Horario actualizado.');
+                        });
+                    }
+                    adminHoursGrid.appendChild(btn);
+                });
+            };
+
+            const renderAdminCalendar = () => {
+                adminMonthTitle.textContent = `${AGENDA_MONTH_NAMES[adminViewMonth]} ${adminViewYear}`;
+                adminDaysGrid.innerHTML = '';
+
+                const firstDayOfWeek = new Date(adminViewYear, adminViewMonth, 1).getDay();
+                const daysInMonth = new Date(adminViewYear, adminViewMonth + 1, 0).getDate();
+
+                for (let i = 0; i < firstDayOfWeek; i++) {
+                    const emptyCell = document.createElement('div');
+                    emptyCell.className = 'aspect-square';
+                    adminDaysGrid.appendChild(emptyCell);
+                }
+
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const key = formatDateKey(adminViewYear, adminViewMonth, day);
+                    const dateObj = new Date(adminViewYear, adminViewMonth, day);
+                    const isClosed = isDateClosed(key);
+                    const blockedHours = getBlockedHoursForDate(key);
+                    const hasNote = Boolean(getAdminNoteForDate(key));
+                    const isSelected = adminSelectedDate === key;
+                    const isSaturday = dateObj.getDay() === 6;
+
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'relative aspect-square rounded-lg flex flex-col items-center justify-center text-xs transition-all focus:outline-none border';
+
+                    if (isClosed) {
+                        btn.className += ' bg-nahum-crimson text-white border-nahum-crimson font-medium';
+                    } else if (blockedHours.length > 0) {
+                        btn.className += ' bg-nahum-plum/15 border-nahum-plum text-black font-medium';
+                    } else if (isSaturday) {
+                        btn.className += ' bg-neutral-50 border-nahum-plum/30 text-black hover:border-black';
+                    } else {
+                        btn.className += ' bg-white border-neutral-200 text-neutral-800 hover:border-black';
+                    }
+
+                    if (isSelected) {
+                        btn.className += ' ring-2 ring-black ring-offset-1';
+                    }
+
+                    btn.innerHTML = `<span>${day}</span>${
+                        hasNote
+                            ? `<span class="w-1 h-1 rounded-full mt-0.5 ${isClosed ? 'bg-nahum-mint' : 'bg-black'}"></span>`
+                            : ''
+                    }`;
+
+                    btn.addEventListener('click', () => {
+                        adminSelectedDate = key;
+                        renderAdminCalendar();
+                        renderAdminDateEditor(key);
+                    });
+
+                    adminDaysGrid.appendChild(btn);
+                }
+            };
+
+            const openAgendaAdminModal = () => {
+                agendaAdminModal.classList.remove('hidden');
+                agendaAdminModal.classList.add('flex');
+                agendaAdminPinError.classList.add('hidden');
+                adminCopyFeedback.classList.add('hidden');
+                adminCloudUrlInput.value = getActiveCloudUrl();
+                document.body.style.overflow = 'hidden';
+
+                if (adminUnlocked) {
+                    agendaAdminPinStep.classList.add('hidden');
+                    agendaAdminPanel.classList.remove('hidden');
+                    renderAdminCalendar();
+                    updateAdminSummary();
+                    updateSyncStatusUI();
+                } else {
+                    agendaAdminPinStep.classList.remove('hidden');
+                    agendaAdminPanel.classList.add('hidden');
+                    agendaAdminPinInput.value = '';
+                    setTimeout(() => agendaAdminPinInput.focus(), 60);
+                }
+            };
+
+            const closeAgendaAdminModal = () => {
+                agendaAdminModal.classList.add('hidden');
+                agendaAdminModal.classList.remove('flex');
+                document.body.style.overflow = '';
+            };
+
+            openAgendaAdminBtn.addEventListener('click', openAgendaAdminModal);
+            closeAgendaAdminBtn.addEventListener('click', closeAgendaAdminModal);
+            agendaAdminModal.addEventListener('click', (e) => {
+                if (e.target === agendaAdminModal) closeAgendaAdminModal();
+            });
+
+            agendaAdminPinForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (agendaAdminPinInput.value.trim() === AGENDA_CONFIG.adminPin) {
+                    adminUnlocked = true;
+                    agendaAdminPinError.classList.add('hidden');
+                    agendaAdminPinStep.classList.add('hidden');
+                    agendaAdminPanel.classList.remove('hidden');
+                    renderAdminCalendar();
+                    updateAdminSummary();
+                    updateSyncStatusUI();
+                } else {
+                    agendaAdminPinError.classList.remove('hidden');
+                    agendaAdminPinInput.select();
+                }
+            });
+
+            adminPrevMonth.addEventListener('click', () => {
+                adminViewMonth--;
+                if (adminViewMonth < 0) {
+                    adminViewMonth = 11;
+                    adminViewYear--;
+                }
+                renderAdminCalendar();
+            });
+
+            adminNextMonth.addEventListener('click', () => {
+                adminViewMonth++;
+                if (adminViewMonth > 11) {
+                    adminViewMonth = 0;
+                    adminViewYear++;
+                }
+                renderAdminCalendar();
+            });
+
+            adminToggleFullDayBtn.addEventListener('click', () => {
+                if (!adminSelectedDate) return;
+                if (isDateClosed(adminSelectedDate)) {
+                    delete AGENDA_CONFIG.diasCerrados[adminSelectedDate];
+                } else {
+                    AGENDA_CONFIG.diasCerrados[adminSelectedDate] = true;
+                    if (agendaSelectedDate === adminSelectedDate) {
+                        agendaSelectedDate = null;
+                        agendaSelectedDateLabel.textContent = 'Elige un día en el calendario';
+                        agendaSelectedTimes = [];
+                        updateSelectedTimeBadge();
+                    }
+                }
+                refreshPublicAndAdminViews();
+                persistAgendaChanges('Disponibilidad del día actualizada.');
+            });
+
+            // Guardar nota interna SIN cerrar el día completo
+            adminSaveNoteBtn.addEventListener('click', () => {
+                if (!adminSelectedDate) return;
+                const noteText = adminNoteInput.value.trim();
+                if (noteText) {
+                    AGENDA_CONFIG.notasInternas[adminSelectedDate] = noteText;
+                } else {
+                    delete AGENDA_CONFIG.notasInternas[adminSelectedDate];
+                }
+                refreshPublicAndAdminViews();
+                persistAgendaChanges(noteText ? 'Nota interna guardada (el día sigue abierto).' : 'Nota interna eliminada.');
+            });
+
+            adminClearHoursBtn.addEventListener('click', () => {
+                if (!adminSelectedDate) return;
+                delete AGENDA_CONFIG.horariosOcupados[adminSelectedDate];
+                refreshPublicAndAdminViews();
+                persistAgendaChanges('Horarios liberados para esta fecha.');
+            });
+
+            adminSyncNowBtn.addEventListener('click', () => {
+                persistAgendaChanges();
+            });
+
+            // Conectar URL de Firebase desde el panel y sincronizar de inmediato
+            adminSaveCloudUrlBtn.addEventListener('click', async () => {
+                const cleaned = normalizeCloudUrl(adminCloudUrlInput.value);
+                if (!cleaned) {
+                    try { localStorage.removeItem(AGENDA_CLOUD_URL_KEY); } catch (e) {}
+                    updateSyncStatusUI('local');
+                    showAdminNotice('URL de nube desconectada en este navegador.');
+                    return;
+                }
+                if (!cleaned.startsWith('https://')) {
+                    showAdminNotice('La URL de Firebase debe empezar con https://');
+                    return;
+                }
+                try { localStorage.setItem(AGENDA_CLOUD_URL_KEY, cleaned); } catch (e) {}
+                adminCloudUrlInput.value = cleaned;
+
+                // Si ya hay datos en la nube y el local está vacío, los trae; si no, sube los actuales
+                const hasLocalData =
+                    Object.keys(AGENDA_CONFIG.diasCerrados).length > 0 ||
+                    Object.keys(AGENDA_CONFIG.horariosOcupados).length > 0 ||
+                    Object.keys(AGENDA_CONFIG.notasInternas).length > 0;
+
+                if (hasLocalData) {
+                    await persistAgendaChanges('Nube conectada y agenda sincronizada. Recuerda pegar esta URL en cloudUrl de tu index.html para que la vean tus clientes.');
+                } else {
+                    await fetchAgendaFromCloud();
+                    showAdminNotice('Nube conectada. Recuerda pegar esta URL en cloudUrl de tu index.html para que tus clientes carguen las fechas en vivo.');
+                }
+            });
+
+            // Descargar respaldo .json para conservar el historial fuera de index.html
+            adminExportJsonBtn.addEventListener('click', () => {
+                try {
+                    const blob = new Blob([JSON.stringify(buildAgendaPayload(), null, 2)], { type: 'application/json' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    const todayTag = formatDateKey(todayMidnight.getFullYear(), todayMidnight.getMonth(), todayMidnight.getDate());
+                    a.href = url;
+                    a.download = `nahum-agenda-respaldo-${todayTag}.json`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    setTimeout(() => URL.revokeObjectURL(url), 1000);
+                    showAdminNotice('Respaldo .json descargado correctamente.');
+                } catch (err) {
+                    showAdminNotice('No se pudo descargar el respaldo.');
+                }
+            });
+
+            // Restaurar respaldo .json en un clic
+            adminImportJsonBtn.addEventListener('click', () => {
+                adminImportJsonInput.value = '';
+                adminImportJsonInput.click();
+            });
+
+            adminImportJsonInput.addEventListener('change', (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = () => {
+                    try {
+                        const parsed = JSON.parse(String(reader.result || '{}'));
+                        applyAgendaPayload(parsed);
+                        refreshPublicAndAdminViews();
+                        persistAgendaChanges('Respaldo restaurado y guardado correctamente.');
+                    } catch (err) {
+                        showAdminNotice('El archivo seleccionado no es un respaldo válido (.json).');
+                    }
+                };
+                reader.readAsText(file);
+            });
+
+            // Inicialización: carga primero respaldo local y luego sincroniza con la nube
+            loadFromLocalStorage();
+            setAgendaMode('evento');
+            fetchAgendaFromCloud();
+        });
+    </script>
+</body>
+</html>
